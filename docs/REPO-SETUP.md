@@ -27,7 +27,7 @@ Last updated: 2026-10-15
 | Initial push to GitHub | Done |
 | Initial push to Azure DevOps | Done |
 | Primary host for pull requests chosen | Pending |
-| Azure Boards work items created (Platform and Learning tracks) | Pending |
+| Azure Boards work items created (two Epics: platform and learning) | Done (2026-10-16) |
 | Mirroring between hosts automated | Pending |
 
 ## 1. Create the local repository
@@ -106,7 +106,7 @@ A plain `git push` (no remote name) sends the branch to its upstream only. The u
 1. Point the Azure CLI at the organization and project (`az devops configure --defaults ...`).
 2. Sign in with `az login --tenant <tenant-id> --allow-no-subscriptions`. A personal access token is the fallback.
 3. Verify with `az repos list`.
-4. Track work in Azure Boards in two tracks: `NutriTrack\Platform` (setup, architecture, infrastructure) and `NutriTrack\Learning` (weekly AI-200 plan).
+4. Track work in Azure Boards in two Epics: platform and architecture (setup, architecture, infrastructure) and the weekly AI-200 plan.
 5. Create the work items with `az boards work-item create`, after review.
 
 Details, the full command list and the token option are in [AZURE-DEVOPS.md](AZURE-DEVOPS.md).

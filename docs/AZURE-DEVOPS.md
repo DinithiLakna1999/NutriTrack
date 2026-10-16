@@ -62,14 +62,18 @@ Help for any command: add `--help`, for example `az boards work-item create --he
 
 ## 3. Work tracking
 
-Work is tracked in Azure Boards in two tracks, separated by area path:
+Work is tracked in Azure Boards in two tracks, each one an Epic:
 
-| Track | Area path | Scope |
+| Track | Epic | Scope |
 |---|---|---|
-| Platform and architecture | `NutriTrack\Platform` | Repository and tooling, architecture decisions, environments, infrastructure as code, pipelines, security |
-| AI-200 learning plan | `NutriTrack\Learning` | One Feature per week, weekly rules, skills tracker, practice questions |
+| Platform and architecture | #3 NutriTrack platform and architecture | Repository and tooling, architecture decisions, environments, infrastructure as code, pipelines, security |
+| AI-200 learning plan | #12 AI-200 12-week plan | One Feature per week, weekly rules, skills tracker, practice questions |
 
-- Hierarchy: Epic > Feature > User Story or Task.
+All items use the project's default area (`NutriTrack`), so they appear on the team backlog and board without extra team settings.
+
+- Hierarchy: Epic > Feature > User Story (Task items can be added under a User Story).
+- Created 2026-10-16: Epic #3 (3 Features, 20 User Stories) and Epic #12 (12 weekly Features, 10 User Stories under Week 1). Completed items are in state `Closed` (the Agile process has no `Done` state).
+- Weeks 2 to 12 contain the Feature only; their User Stories are added as each week approaches.
 - Learning items that produce product work are linked to the related Platform item.
 - Architecture decisions are recorded in `docs/architecture/`, one short record per decision (context, decision, consequences). Boards holds the tasks; the repository holds the reasoning.
 - Commits link to work items by mentioning the ID (`#12`) in the commit message when the code is in Azure Repos.
