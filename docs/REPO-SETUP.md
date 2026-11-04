@@ -2,7 +2,7 @@
 
 Procedure for the NutriTrack source repository: one local Git repository mirrored to GitHub and Azure DevOps. This document is updated as the setup changes.
 
-Last updated: 2026-10-15
+Last updated: 2026-11-04
 
 ## Overview
 

@@ -9,7 +9,7 @@ Story 9 requires a layered solution with Domain, Persistence, Api, Web, and the 
 
 ## Decision
 
-`NutriTrack.slnx` remains the only solution file. The project graph is exactly: Domain has no project or package references; Persistence references Domain; Api references Domain and Persistence; Cli references Domain; Web has no project references and calls Api over HTTP using the `ApiBaseUrl` configured in `NutriTrack.Web/wwwroot/appsettings.json`. `scripts/check-architecture.sh` derives the project population from `NutriTrack.slnx` and verifies the exact project-reference and package sets, including reach, over-reach, and contribution checks. The CI workflow runs that guard.
+`NutriTrack.slnx` remains the only solution file. The project graph is exactly: Domain has no project or package references; Persistence references Domain; Api references Domain and Persistence; Cli references Domain; Web has no project references and calls Api over HTTP using the `ApiBaseUrl` configured in `NutriTrack.Web/wwwroot/appsettings.json`. `scripts/check-architecture.sh` derives the project population from `NutriTrack.slnx` and verifies the exact declared `ProjectReference` and `PackageReference` sets, including reach, over-reach, and contribution checks. The CI workflow runs that guard.
 
 ## Consequences
 

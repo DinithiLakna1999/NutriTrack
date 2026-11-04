@@ -2,7 +2,7 @@
 
 Reference for using Azure Boards and Azure Repos from the command line, and for how work is tracked. The repository setup itself is in [REPO-SETUP.md](REPO-SETUP.md).
 
-Last updated: 2026-10-15
+Last updated: 2026-11-04
 
 ## Scope
 
