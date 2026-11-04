@@ -1,0 +1,40 @@
+@page "/"
+@inject HttpClient Http
+
+<PageTitle>Dashboard</PageTitle>
+
+<h1>NutriTrack</h1>
+
+<p class="lead">Track meals and monitor your daily nutrition target.</p>
+
+<div class="card">
+    <div class="card-body">
+        <h2 class="h5 card-title">Today</h2>
+        <p class="card-text text-muted">Your daily dashboard will appear here in a later story.</p>
+        <div role="status" aria-live="polite">
+            <span class="badge text-bg-secondary">@statusMessage</span>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string statusMessage = "Checking API status...";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            using var response = await Http.GetAsync("health");
+            response.EnsureSuccessStatusCode();
+            statusMessage = "API Healthy";
+        }
+        catch (HttpRequestException)
+        {
+            statusMessage = "API unavailable";
+        }
+        catch (TaskCanceledException)
+        {
+            statusMessage = "API unavailable";
+        }
+    }
+}

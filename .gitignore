@@ -361,3 +361,28 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Local .NET SDK installation
+.dotnet/
+
+# IDE and editor state
+.idea/
+.vscode/
+
+# Environment and local configuration
+.env
+!.env.example
+secrets.json
+appsettings.*.local.json
+
+# Local LiteDB data
+App_Data/
+*.db
+*.db-log
+*.ldb
+
+# Test results and coverage
+TestResults/
+coverage/
+*.trx
+*.coverage

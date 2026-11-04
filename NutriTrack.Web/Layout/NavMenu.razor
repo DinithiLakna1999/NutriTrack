@@ -1,0 +1,56 @@
+<div class="nav-shell" @onkeydown="HandleKeyDown">
+    <div class="top-row ps-3 navbar navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="">NutriTrack</a>
+            <button type="button"
+                    class="navbar-toggler"
+                    aria-label="Toggling navigation"
+                    aria-expanded="@AriaExpanded"
+                    aria-controls="main-nav"
+                    @onclick="ToggleNavMenu"
+                    @ref="toggleButton">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+
+    <div id="main-nav" class="@NavMenuCssClass nav-scrollable">
+        <nav class="nav flex-column" aria-label="Main navigation">
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="" Match="NavLinkMatch.All" @onclick="CloseNavMenu">
+                    <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Dashboard
+                </NavLink>
+            </div>
+        </nav>
+    </div>
+</div>
+
+@code {
+    private bool collapseNavMenu = true;
+    private ElementReference toggleButton;
+
+    private string AriaExpanded => collapseNavMenu ? "false" : "true";
+
+    private string NavMenuCssClass => collapseNavMenu ? "collapse" : string.Empty;
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+
+    private void CloseNavMenu()
+    {
+        collapseNavMenu = true;
+    }
+
+    private async Task HandleKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key != "Escape" || collapseNavMenu)
+        {
+            return;
+        }
+
+        collapseNavMenu = true;
+        await toggleButton.FocusAsync();
+    }
+}

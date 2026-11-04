@@ -1,4 +1,7 @@
 <Solution>
+  <Project Path="NutriTrack.Api/NutriTrack.Api.csproj" />
   <Project Path="NutriTrack.Cli/NutriTrack.Cli.csproj" Id="b1bbd3f7-a116-4c98-b84c-776ae2bf0a0d" />
   <Project Path="NutriTrack.Domain/NutriTrack.Domain.csproj" Id="230e930c-ba9e-4474-9b12-862ea0ebac19" />
+  <Project Path="NutriTrack.Persistence/NutriTrack.Persistence.csproj" />
+  <Project Path="NutriTrack.Web/NutriTrack.Web.csproj" />
 </Solution>

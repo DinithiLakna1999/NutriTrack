@@ -1,0 +1,11 @@
+@NutriTrack.Api_HostAddress = http://localhost:5135
+
+GET {{NutriTrack.Api_HostAddress}}/health
+Accept: text/plain
+
+###
+
+GET {{NutriTrack.Api_HostAddress}}/swagger/v1/swagger.json
+Accept: application/json
+
+###
