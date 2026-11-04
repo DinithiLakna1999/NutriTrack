@@ -75,5 +75,5 @@ All items use the project's default area (`NutriTrack`), so they appear on the t
 - Created 2026-10-16: Epic #3 (3 Features, 20 User Stories) and Epic #12 (12 weekly Features, 10 User Stories under Week 1). Completed items are in state `Closed` (the Agile process has no `Done` state).
 - Weeks 2 to 12 contain the Feature only; their User Stories are added as each week approaches.
 - Learning items that produce product work are linked to the related Platform item.
-- Architecture decisions are recorded in `docs/architecture/`, one short record per decision (context, decision, consequences). Boards holds the tasks; the repository holds the reasoning.
+- Architecture decisions use two locations. The story-mandated `0001-zero-cost-tooling-rationale.md` keeps its sequential name under `docs/architecture/`. All new records use `docs/adr/YYYYMMDDHHMMSS-kebab-title.md` with the UTC write time and a kebab-case title. Cite a new record by its full filename, including the identifier and slug, never by a bare number. Boards holds the tasks; the repository holds the reasoning.
 - Commits link to work items by mentioning the ID (`#12`) in the commit message when the code is in Azure Repos.

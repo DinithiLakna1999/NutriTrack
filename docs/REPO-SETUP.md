@@ -13,6 +13,12 @@ Last updated: 2026-10-15
 | GitHub remote (`github`) | `https://github.com/DinithiLakna1999/NutriTrack.git` |
 | Azure DevOps remote (`azure`) | `https://nutritrack-labs@dev.azure.com/nutritrack-labs/NutriTrack/_git/NutriTrack` |
 
+## Prerequisites
+
+- Install the .NET SDK 10.0.100 or a later 10.0 feature-band SDK. The repository's `global.json` pins `10.0.100`, rolls forward to the latest feature band, and rejects prereleases.
+- Verify the toolchain with `dotnet --version` and `dotnet --list-sdks` before building.
+- No Node.js or npm installation is required: `NutriTrack.Web` is pure Blazor WebAssembly.
+
 ## Status
 
 | Step | State |

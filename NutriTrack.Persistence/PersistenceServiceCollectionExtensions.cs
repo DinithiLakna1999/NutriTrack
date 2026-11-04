@@ -28,7 +28,7 @@ public static class PersistenceServiceCollectionExtensions
 
         services.AddSingleton<ILiteDatabase>(provider =>
         {
-            var options = provider.GetRequiredService<IOptions<LiteDbOptions>>().Value;
+            LiteDbOptions options = provider.GetRequiredService<IOptions<LiteDbOptions>>().Value;
             var fileName = options.FileName;
             var directory = Path.GetDirectoryName(Path.GetFullPath(fileName));
 

@@ -1,1 +1,1 @@
-﻿Console.WriteLine("Hello, dinithi!");
+Console.WriteLine("Hello, dinithi!");

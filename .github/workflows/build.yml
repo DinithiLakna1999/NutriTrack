@@ -1,0 +1,33 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install pinned .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore NutriTrack.slnx
+
+      - name: Build
+        run: dotnet build NutriTrack.slnx -c Release --no-restore -p:CI=true
+
+      - name: Verify formatting
+        run: dotnet format NutriTrack.slnx --verify-no-changes --no-restore
+
+      - name: Check architecture
+        run: bash scripts/check-architecture.sh

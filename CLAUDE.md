@@ -2,34 +2,47 @@
 
 A calorie counter built as the capstone for a 12-week .NET + AI-200 study plan. The goal is learning, not shipping fast.
 
-## How Claude Code should work in this repo
-- **I write the C# logic myself.** Do not write feature code, solve exercises or paste full implementations.
-- Give hints, ask guiding questions, explain concepts and review code **after** I have written it.
-- When reviewing, point out bugs and better approaches, and explain why. I decide what to change.
-- Claude Code may do setup work: CLI commands, project and config files, Docker, Azure CLI, Bicep.
-- Do not commit or push unless I ask. Do not add remotes.
-- If I ask for the solution directly, remind me of this rule and offer a hint first.
+## Prerequisites
 
-## Plan
-- Source of truth: `12 week ai200 dotnet roadmap nutritrack - revised.docx` (in the parent folder).
-- Weeks 1-5: .NET foundation. Weeks 6-11: one AI-200 exam domain per week. Week 12: review.
-- Each week: one coding task without AI, one intentionally broken implementation to debug, one production-quality improvement, and the skills tracker updated.
+- .NET SDK 10.0.100 or a later 10.0 feature-band SDK. `global.json` pins the floor, allows `latestFeature`, and rejects prereleases.
+- No Node.js or npm installation is required. The web client is pure Blazor WebAssembly and has no `package.json`.
 
-## Stack
-- .NET 10, C#, Visual Studio 2026.
-- Solution file: `NutriTrack.slnx`.
-- Later: ASP.NET Core, EF Core + PostgreSQL, Cosmos DB, Redis, Docker, Azure.
+## Projects
 
-## Structure
-- `NutriTrack.Domain` - class library with the core types (Food, MealEntry, DailyLog). No UI or I/O.
-- `NutriTrack.Cli` - console app. References `NutriTrack.Domain`.
-- More projects (Api, Infrastructure, Tests) are added from Week 2.
+| Project | Purpose | References |
+|---|---|---|
+| `NutriTrack.Domain` | Core entities, value objects, and domain rules. No UI or I/O. | None |
+| `NutriTrack.Persistence` | LiteDB repository implementation and persistence registration. | `NutriTrack.Domain` |
+| `NutriTrack.Api` | ASP.NET Core API with Swagger, CORS, health checks, and LiteDB registration. | `NutriTrack.Domain`, `NutriTrack.Persistence` |
+| `NutriTrack.Web` | Blazor WebAssembly dashboard shell. Calls the API over HTTP only. | None |
+| `NutriTrack.Cli` | Console learning harness. | `NutriTrack.Domain` |
+
+`NutriTrack.slnx` is the only solution file.
+
+## Dependency direction
+
+`NutriTrack.Domain` has no project or package references. `NutriTrack.Persistence` depends on Domain, `NutriTrack.Api` depends on Domain and Persistence, and `NutriTrack.Cli` depends on Domain only. `NutriTrack.Web` has no project references: it calls the API over HTTP using `ApiBaseUrl` from `NutriTrack.Web/wwwroot/appsettings.json`. Do not add a ProjectReference from Web to Api or from Domain to any infrastructure project.
 
 ## Commands
-- Build: `dotnet build`
+
+- Restore: `dotnet restore NutriTrack.slnx`
+- Build: `dotnet build NutriTrack.slnx`
+- Release build: `dotnet build NutriTrack.slnx -c Release -p:CI=true`
+- Verify formatting: `dotnet format NutriTrack.slnx --verify-no-changes --no-restore`
+- Run the API: `dotnet run --project NutriTrack.Api --launch-profile http` (http://localhost:5135)
+- Run the web app: `dotnet run --project NutriTrack.Web --launch-profile http` (http://localhost:5199)
 - Run the console app: `dotnet run --project NutriTrack.Cli`
+- Check the architecture graph: `bash scripts/check-architecture.sh`
+
+## Architecture records
+
+- The story-mandated record remains at `docs/architecture/0001-zero-cost-tooling-rationale.md`.
+- New decisions use timestamped filenames under `docs/adr/`: `YYYYMMDDHHMMSS-kebab-title.md`. Cite them by filename with the slug, never by a bare number.
+- The naming rules are documented in `docs/adr/README.md`.
 
 ## Conventions
-- Nullable reference types and implicit usings are on.
-- Keep domain logic in `NutriTrack.Domain`; keep the CLI thin.
-- Small commits, one per day or feature, with clear messages.
+
+- Nullable reference types and implicit usings are on in every project.
+- Warnings are errors. Keep the build at zero warnings.
+- Keep domain logic in `NutriTrack.Domain`; keep infrastructure out of it.
+- Small commits, one per feature or meaningful unit, with clear messages.
