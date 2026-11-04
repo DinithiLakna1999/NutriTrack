@@ -1,3 +1,21 @@
+.nav-shell {
+    position: relative;
+    z-index: 2;
+}
+
+.nav-shell > .top-row,
+.nav-shell > .nav-scrollable {
+    position: relative;
+    z-index: 2;
+}
+
+.nav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    border: 0;
+}
+
 .navbar-toggler {
     background-color: rgba(255, 255, 255, 0.1);
 }
