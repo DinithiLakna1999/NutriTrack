@@ -17,4 +17,5 @@ Version 1 uses .NET 10, Blazor WebAssembly, LiteDB 5.0.21 behind the `IRepositor
 - LiteDB is not a multi-process production database; scaling out requires the planned EF Core/PostgreSQL migration.
 - The generic repository is transitional. Downstream features should add aggregate-specific interfaces instead of widening the generic contract.
 - Blazor WebAssembly runs in the browser, so server-side secrets and privileged operations must remain in the API.
+- Swagger UI and the OpenAPI document are enabled unconditionally in this scaffold; environment-based production gating is a follow-up.
 - EF Core/PostgreSQL, Redis, Azure OpenAI, persistence integration tests, and browser automation are not implemented by this story.
