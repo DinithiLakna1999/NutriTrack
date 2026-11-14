@@ -1,0 +1,18 @@
+# Files Docker must NOT send to the build (the "build context").
+# Keeps the image clean and the build fast. Works like .gitignore.
+
+# Build output: rebuilt inside the container, and Windows binaries would clash
+**/bin/
+**/obj/
+
+# Tooling and source control
+.git
+.vs
+.gitignore
+.gitattributes
+
+# Not needed to run the app
+docs/
+*.md
+Dockerfile
+.dockerignore

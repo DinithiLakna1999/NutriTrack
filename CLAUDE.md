@@ -11,7 +11,7 @@ A calorie counter built as the capstone for a 12-week .NET + AI-200 study plan. 
 - If I ask for the solution directly, remind me of this rule and offer a hint first.
 
 ## Plan
-- Source of truth: `12 week ai200 dotnet roadmap nutritrack - revised.docx` (in the parent folder).
+- Source of truth: `../ai-200-notes/12-week-ai200-dotnet-roadmap-nutritrack.md`.
 - Weeks 1-5: .NET foundation. Weeks 6-11: one AI-200 exam domain per week. Week 12: review.
 - Each week: one coding task without AI, one intentionally broken implementation to debug, one production-quality improvement, and the skills tracker updated.
 
@@ -19,6 +19,16 @@ A calorie counter built as the capstone for a 12-week .NET + AI-200 study plan. 
 - .NET 10, C#, Visual Studio 2026.
 - Solution file: `NutriTrack.slnx`.
 - Later: ASP.NET Core, EF Core + PostgreSQL, Cosmos DB, Redis, Docker, Azure.
+
+## Container plan
+- I am new to Docker, so containerise NutriTrack in this order: local Docker, then Docker Hub, then Azure Container Registry (ACR), then Container Apps.
+- Claude may write the Dockerfile and CLI/Azure setup, but should explain each instruction and command so I learn them.
+- Steps (decided 2026-10-16):
+  1. **Local Docker:** write a Dockerfile, build and run NutriTrack locally. Reference: `../ai-200-notes/Docker/docker guide readme.md`.
+  2. **Docker Hub:** push the image to learn registry basics (login, tag, push, pull).
+  3. **ACR:** repeat with Azure Container Registry (push, ACR Tasks build, tag by version and digest), then deploy from ACR to Container Apps.
+- Goal: compare the two registries by doing both, not just reading.
+- Open: choose which project to containerise (Cli now, Api later; the Api is the better long-term fit).
 
 ## Structure
 - `NutriTrack.Domain` - class library with the core types (Food, MealEntry, DailyLog). No UI or I/O.
