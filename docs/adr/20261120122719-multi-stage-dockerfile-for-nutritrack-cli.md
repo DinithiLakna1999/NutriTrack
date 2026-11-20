@@ -34,3 +34,8 @@ than an exact patch version or a digest.
 - A non-root `USER` directive and `EXPOSE` were considered and declined for now, since the CLI is
   a non-networked console application at this stage of the roadmap. Both are candidates for a
   future ADR once the roadmap reaches actual Azure deployment.
+- The accompanying root `.dockerignore` keeps build artifacts (`bin/`, `obj/`), VCS metadata
+  (`.git/`), IDE state (`.vs/`, `.vscode/`, `.idea/`), and local secrets (`.env`) out of the build
+  context sent to the daemon. This was verified empirically in an isolated worktree: with tens of
+  megabytes of dummy files planted under those paths, `docker build --progress=plain` reported a
+  build context transfer of a few hundred bytes, and the build still completed to image export.
