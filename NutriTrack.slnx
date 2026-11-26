@@ -1,4 +1,11 @@
 <Solution>
+  <Project Path="NutriTrack.Api/NutriTrack.Api.csproj" />
   <Project Path="NutriTrack.Cli/NutriTrack.Cli.csproj" Id="b1bbd3f7-a116-4c98-b84c-776ae2bf0a0d" />
   <Project Path="NutriTrack.Domain/NutriTrack.Domain.csproj" Id="230e930c-ba9e-4474-9b12-862ea0ebac19" />
+  <Project Path="NutriTrack.Infrastructure.Cosmos/NutriTrack.Infrastructure.Cosmos.csproj" />
+  <Project Path="NutriTrack.Infrastructure.Messaging/NutriTrack.Infrastructure.Messaging.csproj" />
+  <Project Path="NutriTrack.Infrastructure.Postgres/NutriTrack.Infrastructure.Postgres.csproj" />
+  <Project Path="NutriTrack.Infrastructure.Redis/NutriTrack.Infrastructure.Redis.csproj" />
+  <Project Path="NutriTrack.Tests/NutriTrack.Tests.csproj" />
+  <Project Path="NutriTrack.Worker/NutriTrack.Worker.csproj" />
 </Solution>

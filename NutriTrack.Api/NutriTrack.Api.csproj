@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\NutriTrack.Domain\NutriTrack.Domain.csproj" />
+    <ProjectReference Include="..\NutriTrack.Infrastructure.Postgres\NutriTrack.Infrastructure.Postgres.csproj" />
+    <ProjectReference Include="..\NutriTrack.Infrastructure.Cosmos\NutriTrack.Infrastructure.Cosmos.csproj" />
+    <ProjectReference Include="..\NutriTrack.Infrastructure.Redis\NutriTrack.Infrastructure.Redis.csproj" />
+    <ProjectReference Include="..\NutriTrack.Infrastructure.Messaging\NutriTrack.Infrastructure.Messaging.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
