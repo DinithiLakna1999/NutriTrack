@@ -114,6 +114,7 @@ Details, the full command list and the token option are in [AZURE-DEVOPS.md](AZU
 ## Related documents
 
 - [AZURE-DEVOPS.md](AZURE-DEVOPS.md): Azure CLI access, common commands, and work tracking in Azure Boards.
+- [container-manual.md](container-manual.md): manual procedure for building, tagging, and pushing the CLI's container image to an Azure Container Registry.
 
 ## Notes
 

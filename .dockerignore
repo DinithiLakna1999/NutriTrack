@@ -1,0 +1,31 @@
+# Build artifacts
+bin/
+obj/
+**/bin/
+**/obj/
+
+# Version control
+.git/
+
+# IDE/editor
+.vs/
+**/.vs/
+.vscode/
+**/.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+*.DS_Store
+
+# Local secrets
+.env
+.env.*
+
+# Test output
+TestResults/
+*.trx
+
+# Docs
+docs/
+*.md
