@@ -26,8 +26,9 @@ Last updated: 2026-11-26
 | Azure CLI signed in to Azure DevOps (see [AZURE-DEVOPS.md](AZURE-DEVOPS.md)) | Done |
 | Initial push to GitHub | Done |
 | Initial push to Azure DevOps | Done |
-| Primary host for pull requests chosen | Done: Azure DevOps (2026-11-26) |
+| Primary host for pull requests chosen | Done: GitHub (2026-11-26; Azure DevOps was chosen earlier the same day, then reversed) |
 | Azure Boards work items created (two Epics: platform and learning) | Done (2026-10-16) |
+| Mirroring GitHub to Azure DevOps | Pending: to be set up later. Until then the Azure DevOps `main` is a snapshot (identical to GitHub at `62e520a` on 2026-11-26) and goes stale after each GitHub merge. |
 | Mirroring between hosts automated | Pending |
 
 ## 1. Create the local repository
@@ -97,7 +98,8 @@ After each commit, push to both remotes:
 
 A plain `git push` (no remote name) sends the branch to its upstream only. The upstream is whichever remote was last pushed with `-u`; check it with `git branch -vv`.
 
-- Azure DevOps (`azure`) is the source of truth for pull requests; GitHub (`github`) is a mirror (decided 2026-11-26). Raise and merge pull requests on Azure DevOps only.
+- GitHub (`github`) is the source of truth for pull requests; Azure DevOps (`azure`) is the mirror, to be synced later (decided 2026-11-26). Raise and merge pull requests on GitHub only.
+- Local `main` tracks `github/main`.
 - Do not commit or merge directly on the mirror's `main`, so that the histories do not diverge.
 - After a merge on the primary host: `git switch main`, `git pull <primary> main`, `git push <mirror> main`.
 
