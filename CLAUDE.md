@@ -33,11 +33,20 @@ A calorie counter built as the capstone for a 12-week .NET + AI-200 study plan. 
 ## Structure
 - `NutriTrack.Domain` - class library with the core types (Food, MealEntry, DailyLog). No UI or I/O.
 - `NutriTrack.Cli` - console app. References `NutriTrack.Domain`.
-- More projects (Api, Infrastructure, Tests) are added from Week 2.
+- `NutriTrack.Api` - ASP.NET Core API (empty scaffold). References `NutriTrack.Domain`. Thin: no database code.
+- `NutriTrack.Tests` - xUnit tests. References `NutriTrack.Domain`; will also reference the Api when there is something to test.
+- `NutriTrack.Infrastructure.Postgres`, `.Cosmos`, `.Redis`, `.Messaging` - one class library per store (empty scaffolds). Each references `NutriTrack.Domain`; the Api references all four.
+- `NutriTrack.Worker` - background worker (Insights worker). References `NutriTrack.Domain` and `NutriTrack.Infrastructure.Messaging`.
+- Not scaffolded yet: Azure Functions project and the Angular UI. See `docs/ARCHITECTURE.md`.
+- Dependency rule: `Domain` references nothing. Everything else references `Domain`; Infrastructure libraries never reference each other or the Api. No project references another service's code.
+- Solution-wide settings live in `Directory.Build.props`; the SDK is pinned in `global.json`.
 
 ## Commands
 - Build: `dotnet build`
 - Run the console app: `dotnet run --project NutriTrack.Cli`
+- Run the API: `dotnet run --project NutriTrack.Api`
+- Run the tests: `dotnet test`
+- Local services (Postgres, Redis, Azurite): copy `.env.example` to `.env`, then `docker compose up -d`
 
 ## Conventions
 - Nullable reference types and implicit usings are on.

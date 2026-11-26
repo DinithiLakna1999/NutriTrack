@@ -59,15 +59,21 @@ This is the end state. Section 5 says in which order it is built.
 Dependency direction (arrows point to what is depended on):
 
 ```
-NutriTrack.Cli ───────────┐
-NutriTrack.Api ──┬────────┼──► NutriTrack.Domain   (no dependencies, no I/O)
-                 └──► NutriTrack.Infrastructure ──► NutriTrack.Domain
-NutriTrack.Tests ──► the project under test
+NutriTrack.Cli ─────────────────────────────────────┐
+NutriTrack.Tests ───────────────────────────────────┤
+NutriTrack.Api ──┬──► Infrastructure.Postgres ──────┤
+                 ├──► Infrastructure.Cosmos ────────┼──► NutriTrack.Domain  (no dependencies, no I/O)
+                 ├──► Infrastructure.Redis ─────────┤
+                 └──► Infrastructure.Messaging ─────┤
+NutriTrack.Worker ──► Infrastructure.Messaging ─────┘
 ```
 
+The solution already contains these projects as empty scaffolds (set up on 2026-11-26): `Domain`, `Cli`, `Api`, `Tests`, `Worker`, and the four `Infrastructure.*` libraries. Nothing in them is implemented yet except the Cli loop. The Azure Functions project is not scaffolded (it needs the Functions Core Tools), and the Angular UI is not scaffolded (it needs a design first).
+
 - **Domain:** `Food`, `MealEntry`, `DailyLog` and their rules. No UI, no database types, no Azure SDK.
-- **Infrastructure:** implementations of the storage and messaging interfaces the Domain or Api defines (PostgreSQL via EF Core, Cosmos, Redis, Service Bus).
-- **Api and Cli:** thin; they call into Domain and never talk to a database directly.
+- **Infrastructure.\*:** one library per store, each implementing interfaces the Domain defines: `Postgres` (EF Core, food catalog, pgvector), `Cosmos` (meal logs, chat history), `Redis` (cache), `Messaging` (Service Bus).
+- **Api and Cli:** thin; they call into Domain and never talk to a database directly. The Api is the composition root: it wires the Infrastructure implementations in.
+- **Worker:** the Insights worker (Container Apps); consumes Service Bus messages through `Infrastructure.Messaging`.
 - The interfaces live with the code that needs them. Swapping in-memory storage for PostgreSQL, and later for Cosmos, should not change the Domain.
 
 ## 6. Build order: infrastructure only when a component needs it
