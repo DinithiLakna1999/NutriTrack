@@ -2,7 +2,7 @@
 
 Procedure for the NutriTrack source repository: one local Git repository mirrored to GitHub and Azure DevOps. This document is updated as the setup changes.
 
-Last updated: 2026-10-15
+Last updated: 2026-11-26
 
 ## Overview
 
@@ -26,7 +26,7 @@ Last updated: 2026-10-15
 | Azure CLI signed in to Azure DevOps (see [AZURE-DEVOPS.md](AZURE-DEVOPS.md)) | Done |
 | Initial push to GitHub | Done |
 | Initial push to Azure DevOps | Done |
-| Primary host for pull requests chosen | Pending |
+| Primary host for pull requests chosen | Done: Azure DevOps (2026-11-26) |
 | Azure Boards work items created (two Epics: platform and learning) | Done (2026-10-16) |
 | Mirroring between hosts automated | Pending |
 
@@ -97,7 +97,7 @@ After each commit, push to both remotes:
 
 A plain `git push` (no remote name) sends the branch to its upstream only. The upstream is whichever remote was last pushed with `-u`; check it with `git branch -vv`.
 
-- One host is the source of truth for pull requests; the other is a mirror (choice pending).
+- Azure DevOps (`azure`) is the source of truth for pull requests; GitHub (`github`) is a mirror (decided 2026-11-26). Raise and merge pull requests on Azure DevOps only.
 - Do not commit or merge directly on the mirror's `main`, so that the histories do not diverge.
 - After a merge on the primary host: `git switch main`, `git pull <primary> main`, `git push <mirror> main`.
 
@@ -114,6 +114,7 @@ Details, the full command list and the token option are in [AZURE-DEVOPS.md](AZU
 ## Related documents
 
 - [AZURE-DEVOPS.md](AZURE-DEVOPS.md): Azure CLI access, common commands, and work tracking in Azure Boards.
+- [container-manual.md](container-manual.md): manual procedure for building, tagging, and pushing the CLI's container image to an Azure Container Registry.
 
 ## Notes
 
