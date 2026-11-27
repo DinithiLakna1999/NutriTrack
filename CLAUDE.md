@@ -9,6 +9,7 @@ A calorie counter built as the capstone for a 12-week .NET + AI-200 study plan. 
 - Claude Code may do setup work: CLI commands, project and config files, Docker, Azure CLI, Bicep.
 - Do not commit or push unless I ask. Do not add remotes.
 - If I ask for the solution directly, remind me of this rule and offer a hint first.
+- **Exception, the Angular UI (`NutriTrack.Web`):** the UI is not a learning focus. I build it with AI help, so Claude may write TypeScript, HTML and SCSS there when I ask. The C# rule above still applies everywhere else.
 
 ## Plan
 - Source of truth: `../ai-200-notes/12-week-ai200-dotnet-roadmap-nutritrack.md`.
@@ -37,7 +38,8 @@ A calorie counter built as the capstone for a 12-week .NET + AI-200 study plan. 
 - `NutriTrack.Tests` - xUnit tests. References `NutriTrack.Domain`; will also reference the Api when there is something to test.
 - `NutriTrack.Infrastructure.Postgres`, `.Cosmos`, `.Redis`, `.Messaging` - one class library per store (empty scaffolds). Each references `NutriTrack.Domain`; the Api references all four.
 - `NutriTrack.Worker` - background worker (Insights worker). References `NutriTrack.Domain` and `NutriTrack.Infrastructure.Messaging`.
-- Not scaffolded yet: Azure Functions project and the Angular UI. See `docs/ARCHITECTURE.md`.
+- `NutriTrack.Web` - Angular 22 UI (TypeScript, SCSS, routing, no SSR). Talks to the Api over HTTP only; the dev server proxies `/api` to `http://localhost:5156` (`proxy.conf.json`). Starter app only; the design (screens) is still to do.
+- Not scaffolded yet: the Azure Functions project (needs the Functions Core Tools). See `docs/ARCHITECTURE.md`.
 - Dependency rule: `Domain` references nothing. Everything else references `Domain`; Infrastructure libraries never reference each other or the Api. No project references another service's code.
 - Solution-wide settings live in `Directory.Build.props`; the SDK is pinned in `global.json`.
 
@@ -46,6 +48,7 @@ A calorie counter built as the capstone for a 12-week .NET + AI-200 study plan. 
 - Run the console app: `dotnet run --project NutriTrack.Cli`
 - Run the API: `dotnet run --project NutriTrack.Api`
 - Run the tests: `dotnet test`
+- UI (from `NutriTrack.Web`): `npm install` once, then `npm start` (http://localhost:4200), `npm run build`, `npm test -- --watch=false`
 - Local services (Postgres, Redis, Azurite): copy `.env.example` to `.env`, then `docker compose up -d`
 
 ## Conventions
