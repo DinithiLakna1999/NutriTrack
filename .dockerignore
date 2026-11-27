@@ -29,3 +29,7 @@ TestResults/
 # Docs
 docs/
 *.md
+
+# Angular UI is not part of the CLI image
+NutriTrack.Web/
+node_modules/

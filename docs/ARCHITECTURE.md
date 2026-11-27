@@ -68,7 +68,7 @@ NutriTrack.Api ──┬──► Infrastructure.Postgres ──────┤
 NutriTrack.Worker ──► Infrastructure.Messaging ─────┘
 ```
 
-The solution already contains these projects as empty scaffolds (set up on 2026-11-26): `Domain`, `Cli`, `Api`, `Tests`, `Worker`, and the four `Infrastructure.*` libraries. Nothing in them is implemented yet except the Cli loop. The Azure Functions project is not scaffolded (it needs the Functions Core Tools), and the Angular UI is not scaffolded (it needs a design first).
+The solution already contains these projects as empty scaffolds (set up on 2026-11-26): `Domain`, `Cli`, `Api`, `Tests`, `Worker`, and the four `Infrastructure.*` libraries. Nothing in them is implemented yet except the Cli loop. The Angular UI is scaffolded as `NutriTrack.Web` (2026-11-27, starter app with a dev proxy from `/api` to the Api); its design (screens) is still to do. The Azure Functions project is not scaffolded (it needs the Functions Core Tools).
 
 - **Domain:** `Food`, `MealEntry`, `DailyLog` and their rules. No UI, no database types, no Azure SDK.
 - **Infrastructure.\*:** one library per store, each implementing interfaces the Domain defines: `Postgres` (EF Core, food catalog, pgvector), `Cosmos` (meal logs, chat history), `Redis` (cache), `Messaging` (Service Bus).
@@ -142,7 +142,7 @@ No API gateway, no shared auth service, no shared platform project, and no Life 
 
 ## 9. Decisions (answered 2026-11-26; ADRs still to write)
 
-1. **Client: Angular UI, yes.** It needs a design (screens first) and its own project setup (folder name and location still to choose). The roadmap and the 12.5 h plan have no UI time, so it must be scheduled or placed after the exam. The Blazor project on the story 9 branch is not used.
+1. **Client: Angular UI, yes.** Project set up as `NutriTrack.Web` on 2026-11-27 (Angular 22, TypeScript, SCSS, routing, no SSR). It still needs a design (screens). The UI is built with AI help and is not a learning focus. The roadmap and the 12.5 h plan have no UI time, so it must be scheduled or placed after the exam. The Blazor project on the story 9 branch is not used.
 2. **The story 9 scaffold: drop.** Not merged. The branch `github/story/9-scaffold-net-solution-with-layered` (LiteDB, Blazor, generated code) is not used.
 3. **Primary repo host: GitHub for now** (changed on 2026-11-26; Azure DevOps was chosen first, then reversed). Azure DevOps becomes the mirror, to be set up later. Azure Boards still holds the work items. `REPO-SETUP.md` is updated.
 4. **Several projects instead of one `Infrastructure` project** (decided in principle). The split, for example one project per store (PostgreSQL, Cosmos DB, messaging), is revisited when the second store is added (plan Week 9).
