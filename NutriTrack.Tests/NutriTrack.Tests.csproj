@@ -22,4 +22,15 @@
     <ProjectReference Include="..\NutriTrack.Domain\NutriTrack.Domain.csproj" />
   </ItemGroup>
 
+  <!--
+    Architecture guards read these files from the test assembly, not from disk, so the tests stay
+    hermetic and independent of the working directory.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\NutriTrack.Domain\NutriTrack.Domain.csproj" LogicalName="DomainProject/NutriTrack.Domain.csproj" />
+    <EmbeddedResource Include="..\NutriTrack.Domain\**\*.cs" Exclude="..\NutriTrack.Domain\bin\**;..\NutriTrack.Domain\obj\**" LogicalName="DomainSource/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Directory.Build.props" LogicalName="Repository/Directory.Build.props" />
+    <EmbeddedResource Include="..\docs\domain-model.md" LogicalName="Docs/domain-model.md" />
+  </ItemGroup>
+
 </Project>
