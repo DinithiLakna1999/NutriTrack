@@ -1,9 +1,22 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- No '!' suppressions and no nullable warnings: the domain fails the build instead. -->
+    <WarningsAsErrors>nullable</WarningsAsErrors>
   </PropertyGroup>
+
+  <!--
+    The domain has no I/O. Implicit usings would otherwise import System.Net.Http and System.IO
+    into every Domain file; removing them keeps those APIs out of reach without an explicit using.
+    The domain must stay free of PackageReference and ProjectReference items
+    (guarded by NutriTrack.Tests/Architecture/DomainBoundaryTests.cs).
+  -->
+  <ItemGroup>
+    <Using Remove="System.Net.Http" />
+    <Using Remove="System.IO" />
+  </ItemGroup>
 
 </Project>
