@@ -1,10 +1,11 @@
 # NutriTrack domain model
 
 Status: implemented in `NutriTrack.Domain` (Story 60). Decisions are recorded in `docs/adr/`:
-`meal-entry-stores-a-nutrition-snapshot-not-a-food-reference`,
-`one-daily-log-per-user-and-date-enforced-by-aggregate-and-persistence-key`,
-`nutrition-totals-use-decimal-and-round-once-half-away-from-zero-at-two-decimals` and
-`domain-rule-violations-use-one-exception-with-stable-string-codes`.
+
+- [20261210065317-meal-entry-stores-a-nutrition-snapshot-not-a-food-reference](adr/20261210065317-meal-entry-stores-a-nutrition-snapshot-not-a-food-reference.md)
+- [20261210065318-one-daily-log-per-user-and-date-enforced-by-aggregate-and-persistence-key](adr/20261210065318-one-daily-log-per-user-and-date-enforced-by-aggregate-and-persistence-key.md)
+- [20261210065319-nutrition-totals-use-decimal-and-round-once-half-away-from-zero-at-two-decimals](adr/20261210065319-nutrition-totals-use-decimal-and-round-once-half-away-from-zero-at-two-decimals.md)
+- [20261210065320-domain-rule-violations-use-one-exception-with-stable-string-codes](adr/20261210065320-domain-rule-violations-use-one-exception-with-stable-string-codes.md)
 
 Provenance: this code was AI-drafted under the Feature 51 waiver of the `CLAUDE.md` rule that the
 learner writes the C#, and awaits the learner's review before merge.
