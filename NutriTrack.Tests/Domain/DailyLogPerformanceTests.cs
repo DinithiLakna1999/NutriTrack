@@ -6,6 +6,11 @@ using static NutriTrack.Tests.Domain.TestData;
 namespace NutriTrack.Tests.Domain;
 
 /// <summary>NFR2: Totals is O(n), allocation-free per read, and fast for 1,000 entries.</summary>
+/// <remarks>
+/// Runs in the non-parallel <see cref="TimingCollection"/> so the wall-clock and allocation
+/// measurements are not disturbed by the parallel collections enabled in xunit.runner.json.
+/// </remarks>
+[Collection(TimingCollection.Name)]
 public class DailyLogPerformanceTests
 {
     private const int EntryCount = 1_000;
