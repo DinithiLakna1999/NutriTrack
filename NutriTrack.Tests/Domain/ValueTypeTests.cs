@@ -9,13 +9,13 @@ public class ValueTypeTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData("   ")]
-    public void UserId_From_rejects_blank(string? value)
+    public void UserIdFrom_Blank_ThrowsUserIdRequired(string? value)
     {
         AssertRuleViolation(DomainErrorCodes.USER_ID_REQUIRED, () => UserId.From(value));
     }
 
     [Fact]
-    public void UserId_is_trimmed_and_compared_ordinally()
+    public void UserIdFrom_PaddedValue_IsTrimmedAndComparedOrdinally()
     {
         var id = UserId.From("  abc  ");
 
@@ -27,7 +27,7 @@ public class ValueTypeTests
     }
 
     [Fact]
-    public void Default_values_report_IsEmpty()
+    public void IsEmpty_DefaultValues_ReturnsTrue()
     {
         Assert.True(default(UserId).IsEmpty);
         Assert.Equal(string.Empty, default(UserId).Value);
@@ -39,7 +39,7 @@ public class ValueTypeTests
     }
 
     [Fact]
-    public void FoodId_and_MealEntryId_New_are_distinct_and_not_empty()
+    public void New_EntityIds_AreDistinctAndNotEmpty()
     {
         var a = FoodId.New();
         var b = FoodId.New();
@@ -51,7 +51,7 @@ public class ValueTypeTests
     }
 
     [Fact]
-    public void Entity_ids_From_reject_empty_guid_and_round_trip_others()
+    public void EntityIdFrom_EmptyGuid_ThrowsEntityIdRequiredAndOthersRoundTrip()
     {
         AssertRuleViolation(DomainErrorCodes.ENTITY_ID_REQUIRED, () => FoodId.From(Guid.Empty));
         AssertRuleViolation(DomainErrorCodes.ENTITY_ID_REQUIRED, () => MealEntryId.From(Guid.Empty));
@@ -62,7 +62,7 @@ public class ValueTypeTests
     }
 
     [Fact]
-    public void LogDate_From_rejects_default_and_formats_iso()
+    public void LogDateFrom_DefaultDate_ThrowsLogDateRequiredAndOthersFormatIso()
     {
         AssertRuleViolation(DomainErrorCodes.LOG_DATE_REQUIRED, () => LogDate.From(default));
 
@@ -76,20 +76,20 @@ public class ValueTypeTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData("  ")]
-    public void ServingUnit_From_rejects_blank_with_food_code(string? value)
+    public void ServingUnitFrom_Blank_ThrowsFoodServingUnitRequired(string? value)
     {
         AssertRuleViolation(DomainErrorCodes.FOOD_SERVING_UNIT_REQUIRED, () => ServingUnit.From(value));
     }
 
     [Fact]
-    public void ServingUnit_is_trimmed_and_keeps_case()
+    public void ServingUnitFrom_PaddedValue_IsTrimmedAndKeepsCase()
     {
         Assert.Equal("mL", ServingUnit.From(" mL ").Value);
         Assert.NotEqual(ServingUnit.From("ml"), ServingUnit.From("mL"));
     }
 
     [Fact]
-    public void MacroNutrients_add_and_scale_at_full_precision()
+    public void MacroNutrients_AddAndScale_KeepFullPrecision()
     {
         var a = new MacroNutrients(1.1m, 2.2m, 3.3m, 4.4m);
         var b = new MacroNutrients(0.01m, 0.02m, 0.03m, 0.04m);
@@ -111,7 +111,7 @@ public class ValueTypeTests
 
     [Theory]
     [MemberData(nameof(AwayFromZeroCases))]
-    public void MacroNutrients_Round_is_half_away_from_zero(decimal input, decimal expected)
+    public void MacroNutrientsRound_Midpoint_RoundsHalfAwayFromZero(decimal input, decimal expected)
     {
         var rounded = new MacroNutrients(input, input, input, input).Round(2);
 

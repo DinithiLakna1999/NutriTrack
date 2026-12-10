@@ -16,7 +16,7 @@ public class DailyLogPerformanceTests
     private const int EntryCount = 1_000;
 
     [Fact]
-    public void Reading_totals_and_entries_repeatedly_allocates_nothing()
+    public void Totals_RepeatedReads_AllocateNothing()
     {
         var log = LogWithEntries();
         _ = log.Totals; // warm up (JIT)
@@ -37,7 +37,7 @@ public class DailyLogPerformanceTests
     }
 
     [Fact]
-    public void Aggregating_1000_entries_takes_under_one_millisecond()
+    public void Totals_ThousandEntries_AggregateInUnderOneMillisecond()
     {
         var log = LogWithEntries();
         _ = log.Totals; // warm up (JIT)

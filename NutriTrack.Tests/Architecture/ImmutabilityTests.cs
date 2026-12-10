@@ -19,7 +19,7 @@ public class ImmutabilityTests
     public static TheoryData<Type> Entities => new() { typeof(Food), typeof(MealEntry), typeof(DailyLog) };
 
     [Fact]
-    public void Scanned_set_contains_the_main_domain_types()
+    public void DomainTypes_ScannedSet_ContainsMainDomainTypes()
     {
         Assert.Contains(typeof(Food), DomainTypes);
         Assert.Contains(typeof(MealEntry), DomainTypes);
@@ -29,7 +29,7 @@ public class ImmutabilityTests
 
     [Theory]
     [MemberData(nameof(Entities))]
-    public void Entities_have_no_public_setter_including_init(Type type)
+    public void Entities_PublicProperties_HaveNoSetterIncludingInit(Type type)
     {
         var settable = type.GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static)
             .Where(p => p.GetSetMethod(nonPublic: false) is not null)
@@ -41,25 +41,25 @@ public class ImmutabilityTests
 
     [Theory]
     [MemberData(nameof(Entities))]
-    public void Entities_are_not_records(Type type)
+    public void Entities_Declaration_IsNotARecord(Type type)
     {
         Assert.Null(type.GetMethod("<Clone>$", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance));
     }
 
     [Fact]
-    public void Record_detector_recognises_a_record()
+    public void RecordDetector_SampleRecord_IsRecognised()
     {
         Assert.NotNull(typeof(SampleRecord).GetMethod("<Clone>$", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance));
     }
 
     [Fact]
-    public void Init_detector_recognises_an_init_accessor()
+    public void InitDetector_SampleInitAccessor_IsRecognised()
     {
         Assert.True(IsInitOnly(typeof(SampleRecord).GetProperty(nameof(SampleRecord.Value))!));
     }
 
     [Fact]
-    public void Domain_types_expose_no_mutable_public_field()
+    public void DomainTypes_PublicFields_AreNotMutable()
     {
         var mutable = DomainTypes
             .SelectMany(t => t.GetFields(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
@@ -71,7 +71,7 @@ public class ImmutabilityTests
     }
 
     [Fact]
-    public void No_domain_type_stores_or_exposes_double_or_float()
+    public void DomainTypes_Members_UseNoDoubleFloatOrHalf()
     {
         var offending = DomainTypes
             .SelectMany(t => t.GetFields(AllInstanceAndStatic).Select(f => (Type: t, Name: f.Name, Member: f.FieldType))

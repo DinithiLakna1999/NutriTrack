@@ -7,7 +7,7 @@ namespace NutriTrack.Tests.Domain;
 public class MealEntryTests
 {
     [Fact]
-    public void Create_scales_nutrition_to_the_quantity_and_copies_the_snapshot()
+    public void Create_OneAndAHalfServings_ScalesSnapshotTo88Point5Kcal()
     {
         var food = GreekYoghurt();
 
@@ -28,7 +28,7 @@ public class MealEntryTests
     }
 
     [Fact]
-    public void Snapshot_at_one_serving_equals_the_food_values_at_creation()
+    public void Create_OneServing_SnapshotEqualsFoodValues()
     {
         var food = GreekYoghurt();
 
@@ -38,7 +38,7 @@ public class MealEntryTests
     }
 
     [Fact]
-    public void Correcting_the_food_later_changes_neither_the_entry_nor_the_daily_totals()
+    public void Create_FoodCorrectedTo70KcalAfterLogging_SnapshotAndTotalsUnchanged()
     {
         var food = GreekYoghurt();
         var entry = MealEntry.Create(food, 150m, UserA, March1, CreatedAt);
@@ -46,9 +46,12 @@ public class MealEntryTests
         log.AddEntry(entry);
         var totalsBefore = log.Totals;
 
-        var corrected = food.WithCorrectedDetails("Greek yoghurt 2%", "g", 100m, new MacroNutrients(80m, 9m, 4m, 2m));
+        // AC3: the same food, corrected to 70 kcal per 100 g. A snapshot re-derived from the
+        // corrected food would give 105 kcal for 150 g, so this test fails if that ever happens.
+        var corrected = CorrectedGreekYoghurt(food);
 
         Assert.Equal(food.Id, corrected.Id);
+        Assert.Equal(70m, corrected.NutritionPerServing.Calories);
         Assert.Equal(new MacroNutrients(88.5m, 15m, 5.4m, 0.6m), entry.Nutrition);
         Assert.Equal("Greek yoghurt 0%", entry.DisplayName);
         Assert.Equal(totalsBefore, log.Totals);
@@ -56,7 +59,7 @@ public class MealEntryTests
     }
 
     [Fact]
-    public void Snapshot_is_not_rounded()
+    public void Create_RecurringDecimalScale_SnapshotIsNotRounded()
     {
         var food = Food.Create("Bar", "portion", 3m, new MacroNutrients(100m, 10m, 0m, 0m));
 
@@ -72,7 +75,7 @@ public class MealEntryTests
 
     [Theory]
     [MemberData(nameof(NonPositiveQuantities))]
-    public void Create_rejects_non_positive_quantity(decimal quantity)
+    public void Create_NonPositiveQuantity_ThrowsMealQuantityNonPositive(decimal quantity)
     {
         AssertRuleViolation(
             DomainErrorCodes.MEAL_QUANTITY_NON_POSITIVE,
@@ -80,7 +83,7 @@ public class MealEntryTests
     }
 
     [Fact]
-    public void Create_rejects_empty_user_id()
+    public void Create_EmptyUserId_ThrowsMealIdentityRequired()
     {
         AssertRuleViolation(
             DomainErrorCodes.MEAL_IDENTITY_REQUIRED,
@@ -88,7 +91,7 @@ public class MealEntryTests
     }
 
     [Fact]
-    public void Create_rejects_default_date()
+    public void Create_DefaultDate_ThrowsMealIdentityRequired()
     {
         AssertRuleViolation(
             DomainErrorCodes.MEAL_IDENTITY_REQUIRED,
@@ -96,7 +99,7 @@ public class MealEntryTests
     }
 
     [Fact]
-    public void Create_checks_identity_before_quantity()
+    public void Create_EmptyUserAndZeroQuantity_ThrowsIdentityBeforeQuantity()
     {
         AssertRuleViolation(
             DomainErrorCodes.MEAL_IDENTITY_REQUIRED,
@@ -106,7 +109,7 @@ public class MealEntryTests
     [Theory]
     [InlineData(DateTimeKind.Local)]
     [InlineData(DateTimeKind.Unspecified)]
-    public void Create_rejects_non_utc_created_at(DateTimeKind kind)
+    public void Create_NonUtcCreatedAt_ThrowsMealCreatedAtInvalid(DateTimeKind kind)
     {
         var createdAt = DateTime.SpecifyKind(CreatedAt, kind);
 
@@ -116,7 +119,7 @@ public class MealEntryTests
     }
 
     [Fact]
-    public void Create_rejects_default_created_at()
+    public void Create_DefaultCreatedAt_ThrowsMealCreatedAtInvalid()
     {
         AssertRuleViolation(
             DomainErrorCodes.MEAL_CREATED_AT_INVALID,
@@ -124,7 +127,7 @@ public class MealEntryTests
     }
 
     [Fact]
-    public void Create_rejects_null_food_as_a_programming_error()
+    public void Create_NullFood_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() => MealEntry.Create(null!, 100m, UserA, March1, CreatedAt));
     }

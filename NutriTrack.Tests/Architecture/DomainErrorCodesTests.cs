@@ -50,7 +50,7 @@ public class DomainErrorCodesTests
     }
 
     [Fact]
-    public void Catalogue_is_not_empty_and_values_are_unique_upper_snake_and_equal_to_their_names()
+    public void DomainErrorCodes_Catalogue_HasFourteenUniqueUpperSnakeCodesEqualToNames()
     {
         var codes = DeclaredCodes();
 
@@ -62,7 +62,7 @@ public class DomainErrorCodesTests
 
     [Theory]
     [MemberData(nameof(AllCodes))]
-    public void Every_code_is_listed_in_the_design_note(string code)
+    public void DomainModelNote_EachCode_IsListed(string code)
     {
         var note = EmbeddedRepositoryFiles.Read(EmbeddedRepositoryFiles.DomainModelNote);
 
@@ -70,7 +70,7 @@ public class DomainErrorCodesTests
     }
 
     [Fact]
-    public void Every_code_has_a_trigger_and_every_trigger_is_a_declared_code()
+    public void Triggers_DeclaredCodes_MatchOneToOne()
     {
         var declared = DeclaredCodes().Select(c => c.Value).ToHashSet(StringComparer.Ordinal);
 
@@ -79,12 +79,12 @@ public class DomainErrorCodesTests
 
     [Theory]
     [MemberData(nameof(AllCodes))]
-    public void Every_code_is_thrown_by_its_rule(string code)
+    public void DomainErrorCodes_EachCode_IsThrownByItsRule(string code)
     {
         AssertRuleViolation(code, Triggers[code]);
     }
 
-    private static List<(string Name, string Value)> DeclaredCodes() =>
+    internal static List<(string Name, string Value)> DeclaredCodes() =>
         typeof(DomainErrorCodes)
             .GetFields(BindingFlags.Public | BindingFlags.Static)
             .Where(f => f.IsLiteral && f.FieldType == typeof(string))

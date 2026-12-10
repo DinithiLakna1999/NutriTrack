@@ -19,7 +19,7 @@ public class DomainBoundaryTests
     [Theory]
     [InlineData(EmbeddedRepositoryFiles.DomainProject)]
     [InlineData(EmbeddedRepositoryFiles.DirectoryBuildProps)]
-    public void Project_files_declare_no_package_project_or_framework_references(string logicalName)
+    public void ProjectFiles_References_DeclareNoPackageProjectOrFramework(string logicalName)
     {
         var offending = ForbiddenItemsIn(EmbeddedRepositoryFiles.Read(logicalName));
 
@@ -27,7 +27,7 @@ public class DomainBoundaryTests
     }
 
     [Fact]
-    public void Reference_detector_flags_each_forbidden_item()
+    public void ReferenceDetector_SampleProject_FlagsEachForbiddenItem()
     {
         const string project = """
             <Project Sdk="Microsoft.NET.Sdk" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
@@ -43,7 +43,7 @@ public class DomainBoundaryTests
     }
 
     [Fact]
-    public void Domain_project_removes_the_System_Net_Http_implicit_using()
+    public void DomainProject_ImplicitUsings_RemoveSystemNetHttp()
     {
         var removed = XDocument.Parse(EmbeddedRepositoryFiles.Read(EmbeddedRepositoryFiles.DomainProject))
             .Descendants()
@@ -54,7 +54,7 @@ public class DomainBoundaryTests
     }
 
     [Fact]
-    public void Compiled_domain_references_only_the_base_class_library()
+    public void DomainAssembly_References_AreBaseClassLibraryOnly()
     {
         var references = typeof(Food).Assembly.GetReferencedAssemblies().Select(a => a.Name ?? string.Empty).ToList();
 
@@ -71,13 +71,13 @@ public class DomainBoundaryTests
     [InlineData("System.Net.Http", false)]
     [InlineData("Microsoft.Extensions.Logging", false)]
     [InlineData("Azure.Core", false)]
-    public void Reference_allowlist_accepts_only_the_base_class_library(string name, bool allowed)
+    public void ReferenceAllowlist_SampleNames_AcceptsBaseClassLibraryOnly(string name, bool allowed)
     {
         Assert.Equal(allowed, IsAllowedReference(name));
     }
 
     [Fact]
-    public void Domain_sources_use_no_infrastructure_namespace()
+    public void DomainSources_Namespaces_IncludeNoInfrastructure()
     {
         var violations = EmbeddedRepositoryFiles.DomainSources()
             .SelectMany(file => file.Value.Split('\n').Select((line, i) => (file.Key, Line: i + 1, Text: line)))
@@ -89,7 +89,7 @@ public class DomainBoundaryTests
     }
 
     [Fact]
-    public void Source_scan_reaches_the_domain_types()
+    public void DomainSources_Scan_ReachesDomainTypes()
     {
         var files = EmbeddedRepositoryFiles.DomainSources().Keys.ToList();
 
@@ -108,7 +108,7 @@ public class DomainBoundaryTests
     [InlineData("using System.Net.Http;", true)]
     [InlineData("using System.Collections.ObjectModel;", false)]
     [InlineData("// Cosmos DB partition key /userId", false)]
-    public void Namespace_matcher_flags_forbidden_namespaces_only(string line, bool expected)
+    public void NamespaceMatcher_SampleLines_FlagsForbiddenNamespacesOnly(string line, bool expected)
     {
         Assert.Equal(expected, ForbiddenNamespace.IsMatch(line));
     }
