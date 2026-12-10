@@ -73,9 +73,9 @@ Every code is also thrown by its own trigger in
   snapshot re-derived from the corrected food would give 105 kcal. `Food` is immutable, so the
   original instance cannot change under the entry; the reflection test proves `MealEntry` holds no
   `Food` it could re-read later.
-- **Order independence** pins the order contract only. With these entries, per-entry or banker's
-  rounding happens to give the same value, so those defects are caught by the 0.005 x 10,
-  0.004 x 3 and 12.345 tests, not by this one.
+- **Order independence** pins the order contract. With these entries, per-entry rounding alone or
+  banker's rounding alone happens to give the same value (only both together change it), so those
+  defects are caught by the 0.005 x 10, 0.004 x 3 and 12.345 tests, not by this one.
 - **Ids are random.** `FoodId.New()` and `MealEntryId.New()` mint Guids; tests never assert an id's
   value, only that it is not empty, that two ids differ, or that `From` round-trips a value.
 - **Duplicate by id.** `DailyLog.AddEntry` rejects an entry whose id is already present, not only the
