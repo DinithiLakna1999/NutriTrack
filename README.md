@@ -59,6 +59,8 @@ Domain model (snapshot, one log per user and date, rounding rule, error codes): 
 
 Rule → test map (which test enforces each domain rule and error code): [docs/domain-test-map.md](docs/domain-test-map.md).
 
+Project reference boundaries (allowed graph, enforced at build time by `Directory.Build.targets`): [docs/architecture/modular-monolith-boundaries.md](docs/architecture/modular-monolith-boundaries.md).
+
 ### Rules for a service in a larger platform
 
 1. NutriTrack owns its data; other services use only its API and events.

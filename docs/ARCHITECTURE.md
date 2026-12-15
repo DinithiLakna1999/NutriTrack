@@ -68,6 +68,8 @@ NutriTrack.Api ──┬──► Infrastructure.Postgres ──────┤
 NutriTrack.Worker ──► Infrastructure.Messaging ─────┘
 ```
 
+These boundaries are enforced at build time by the root `Directory.Build.targets`: a forbidden project or package reference fails restore and build with an error naming both sides. Rules, rationale and how to extend them: [architecture/modular-monolith-boundaries.md](architecture/modular-monolith-boundaries.md).
+
 The solution already contains these projects as empty scaffolds (set up on 2026-11-26): `Domain`, `Cli`, `Api`, `Tests`, `Worker`, and the four `Infrastructure.*` libraries. Nothing in them is implemented yet except the Cli loop and the Domain types (`docs/domain-model.md`). The Angular UI is scaffolded as `NutriTrack.Web` (2026-11-27, starter app with a dev proxy from `/api` to the Api); its design (screens) is still to do. The Azure Functions project is not scaffolded (it needs the Functions Core Tools).
 
 - **Domain:** `Food`, `MealEntry`, `DailyLog` and their rules. No UI, no database types, no Azure SDK.

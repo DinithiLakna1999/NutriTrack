@@ -149,12 +149,19 @@ exactly 9,000 is valid.
 
 `NutriTrack.Domain.csproj` has no `PackageReference`, `ProjectReference` or `FrameworkReference`,
 removes the `System.Net.Http` and `System.IO` implicit usings, and treats nullable warnings as
-errors. This is guarded by tests in `NutriTrack.Tests/Architecture/`, not by a build target: they
-fail `dotnet test`, and therefore CI's `build-and-test` job. They check the Domain project file and
-`Directory.Build.props`, the compiled assembly's references (base class library only), and every
-Domain source line for Azure, EF Core, `Microsoft.Extensions`, ASP.NET Core and `System.Net.Http`.
-The files are embedded into the test assembly, so the tests read nothing from disk.
-Build-time enforcement through `Directory.Build.targets` belongs to the sibling boundary story.
+errors. Two guards enforce this:
+
+- **At build time**, the root `Directory.Build.targets` fails restore and build when the Domain
+  declares any `ProjectReference` or `PackageReference` (SDK-injected implicit packages aside), with
+  an error naming the reference. It also enforces the other project boundaries; see
+  [architecture/modular-monolith-boundaries.md](architecture/modular-monolith-boundaries.md). It does
+  not check `FrameworkReference`.
+- **In `dotnet test`**, tests in `NutriTrack.Tests/Architecture/` fail CI's `build-and-test` job.
+  They check the Domain project file, `Directory.Build.props` and `Directory.Build.targets` for
+  reference elements (including `FrameworkReference`), the compiled assembly's references (base class
+  library only), and every Domain source line for Azure, EF Core, `Microsoft.Extensions`, ASP.NET
+  Core and `System.Net.Http`. The files are embedded into the test assembly, so these tests read
+  nothing from disk.
 
 ## Follow-ups
 
