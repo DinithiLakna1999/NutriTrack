@@ -31,11 +31,11 @@ Target product (planned, not built):
 | API (`NutriTrack.Api`) | Empty ASP.NET Core template. |
 | Worker (`NutriTrack.Worker`) | Empty .NET worker template. |
 | Infrastructure libraries (`Postgres`, `Cosmos`, `Redis`, `Messaging`) | Empty class libraries with the right references. |
-| Tests (`NutriTrack.Tests`) | xUnit tests for every domain rule and the rounding rule, plus guards that keep the Domain dependency-free and immutable. |
+| Tests (`NutriTrack.Tests`) | xUnit tests for every domain rule, error code and the rounding rule, plus guards that keep the Domain dependency-free and immutable. Every run reports all failures (no fail-fast). Rule-to-test map: [docs/domain-test-map.md](docs/domain-test-map.md). |
 | Angular UI (`NutriTrack.Web`) | Angular 22 starter app with a dev proxy to the API. No screens designed yet. |
 | Container | Two-stage Dockerfile for the CLI; the image builds and runs. |
 | Local services | `docker-compose.yml` for PostgreSQL (with pgvector), Redis and Azurite. |
-| CI | GitHub Actions: build and test for .NET and for the Angular app. |
+| CI | GitHub Actions: build and test for .NET and for the Angular app. The .NET job uploads test results and reports Domain coverage in the job summary (no threshold). |
 | Azure | Not deployed. Container registry and image tagging were practised in a lab, not for NutriTrack itself. |
 | AI, search, caching, messaging | Not started. |
 
@@ -56,6 +56,8 @@ Code structure: `Domain` has no dependencies and no I/O. `Api`, `Cli`, `Worker` 
 Full detail, component table, build order and decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Domain model (snapshot, one log per user and date, rounding rule, error codes): [docs/domain-model.md](docs/domain-model.md).
+
+Rule → test map (which test enforces each domain rule and error code): [docs/domain-test-map.md](docs/domain-test-map.md).
 
 ### Rules for a service in a larger platform
 

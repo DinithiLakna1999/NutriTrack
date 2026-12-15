@@ -11,7 +11,10 @@ internal static class EmbeddedRepositoryFiles
     public const string DomainProject = "DomainProject/NutriTrack.Domain.csproj";
     public const string DirectoryBuildProps = "Repository/Directory.Build.props";
     public const string DomainModelNote = "Docs/domain-model.md";
+    public const string DomainTestMap = "Docs/domain-test-map.md";
+    public const string RunnerConfig = "TestProject/xunit.runner.json";
     private const string DomainSourcePrefix = "DomainSource/";
+    private const string TestSourcePrefix = "TestSource/";
 
     private static readonly Assembly Assembly = typeof(EmbeddedRepositoryFiles).Assembly;
 
@@ -28,4 +31,10 @@ internal static class EmbeddedRepositoryFiles
         Assembly.GetManifestResourceNames()
             .Where(name => name.Replace('\\', '/').StartsWith(DomainSourcePrefix, StringComparison.Ordinal))
             .ToDictionary(name => name.Replace('\\', '/')[DomainSourcePrefix.Length..], Read, StringComparer.Ordinal);
+
+    /// <summary>Every embedded test source file, keyed by its path relative to the test project (forward slashes).</summary>
+    public static IReadOnlyDictionary<string, string> TestSources() =>
+        Assembly.GetManifestResourceNames()
+            .Where(name => name.Replace('\\', '/').StartsWith(TestSourcePrefix, StringComparison.Ordinal))
+            .ToDictionary(name => name.Replace('\\', '/')[TestSourcePrefix.Length..], Read, StringComparer.Ordinal);
 }

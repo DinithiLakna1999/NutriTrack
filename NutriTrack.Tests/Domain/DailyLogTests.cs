@@ -7,7 +7,7 @@ namespace NutriTrack.Tests.Domain;
 public class DailyLogTests
 {
     [Fact]
-    public void Create_keeps_identity_and_starts_empty()
+    public void Create_ValidIdentity_KeepsIdentityAndStartsEmpty()
     {
         var log = DailyLog.Create(UserA, March1);
 
@@ -17,19 +17,19 @@ public class DailyLogTests
     }
 
     [Fact]
-    public void Create_rejects_empty_user_id()
+    public void Create_EmptyUserId_ThrowsDailyLogIdentityRequired()
     {
         AssertRuleViolation(DomainErrorCodes.DAILYLOG_IDENTITY_REQUIRED, () => DailyLog.Create(default, March1));
     }
 
     [Fact]
-    public void Create_rejects_default_date()
+    public void Create_DefaultDate_ThrowsDailyLogIdentityRequired()
     {
         AssertRuleViolation(DomainErrorCodes.DAILYLOG_IDENTITY_REQUIRED, () => DailyLog.Create(UserA, default));
     }
 
     [Fact]
-    public void AddEntry_accepts_a_matching_entry_exactly_once()
+    public void AddEntry_MatchingEntry_AppearsExactlyOnce()
     {
         var log = DailyLog.Create(UserA, March1);
         var entry = MealEntry.Create(GreekYoghurt(), 150m, UserA, March1, CreatedAt);
@@ -40,7 +40,7 @@ public class DailyLogTests
     }
 
     [Fact]
-    public void AddEntry_rejects_an_entry_for_another_date_and_leaves_the_log_unchanged()
+    public void AddEntry_EntryForAnotherDate_ThrowsDateMismatchAndLeavesLogUnchanged()
     {
         var (log, existing) = LogWithOneEntry();
         var before = log.Totals;
@@ -53,7 +53,7 @@ public class DailyLogTests
     }
 
     [Fact]
-    public void AddEntry_rejects_an_entry_for_another_user_and_leaves_the_log_unchanged()
+    public void AddEntry_EntryForAnotherUser_ThrowsUserMismatchAndLeavesLogUnchanged()
     {
         var (log, existing) = LogWithOneEntry();
         var before = log.Totals;
@@ -66,7 +66,7 @@ public class DailyLogTests
     }
 
     [Fact]
-    public void AddEntry_checks_user_before_date()
+    public void AddEntry_OtherUserAndOtherDate_ThrowsUserMismatchFirst()
     {
         var log = DailyLog.Create(UserA, March1);
 
@@ -76,7 +76,7 @@ public class DailyLogTests
     }
 
     [Fact]
-    public void AddEntry_rejects_the_same_instance_twice_and_leaves_the_log_unchanged()
+    public void AddEntry_SameInstanceTwice_ThrowsDuplicateEntryAndLeavesLogUnchanged()
     {
         var (log, existing) = LogWithOneEntry();
         var before = log.Totals;
@@ -87,7 +87,7 @@ public class DailyLogTests
     }
 
     [Fact]
-    public void AddEntry_rejects_null()
+    public void AddEntry_Null_ThrowsArgumentNullException()
     {
         var log = DailyLog.Create(UserA, March1);
 
@@ -95,7 +95,7 @@ public class DailyLogTests
     }
 
     [Fact]
-    public void RemoveEntry_removes_once_then_reports_absent()
+    public void RemoveEntry_SameIdTwice_RemovesOnceThenReturnsFalse()
     {
         var (log, existing) = LogWithOneEntry();
         var other = EntryWithCalories(10m);
@@ -108,7 +108,7 @@ public class DailyLogTests
     }
 
     [Fact]
-    public void RemoveEntry_with_an_unknown_id_returns_false_and_changes_nothing()
+    public void RemoveEntry_UnknownId_ReturnsFalseAndLeavesLogUnchanged()
     {
         var (log, existing) = LogWithOneEntry();
         var before = log.Totals;
@@ -119,7 +119,7 @@ public class DailyLogTests
     }
 
     [Fact]
-    public void A_removed_entry_can_be_added_again()
+    public void AddEntry_PreviouslyRemovedEntry_IsAcceptedAgain()
     {
         var (log, existing) = LogWithOneEntry();
 
@@ -130,7 +130,7 @@ public class DailyLogTests
     }
 
     [Fact]
-    public void Entries_is_read_only_to_callers_and_the_same_view_on_every_read()
+    public void Entries_EveryRead_IsTheSameReadOnlyView()
     {
         var (log, _) = LogWithOneEntry();
 
@@ -141,7 +141,7 @@ public class DailyLogTests
     }
 
     [Fact]
-    public void Entries_view_reflects_later_additions()
+    public void Entries_ViewTakenBeforeAdd_ReflectsLaterAdditions()
     {
         var log = DailyLog.Create(UserA, March1);
         var view = log.Entries;

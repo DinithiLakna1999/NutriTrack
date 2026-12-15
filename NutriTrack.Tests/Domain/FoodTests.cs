@@ -7,7 +7,7 @@ namespace NutriTrack.Tests.Domain;
 public class FoodTests
 {
     [Fact]
-    public void Create_with_valid_values_assigns_an_id_and_keeps_every_value()
+    public void Create_ValidValues_AssignsIdAndKeepsEveryValue()
     {
         var food = Food.Create("Greek yoghurt 0%", "g", 100m, new MacroNutrients(59m, 10.0m, 3.6m, 0.4m));
 
@@ -22,7 +22,7 @@ public class FoodTests
     }
 
     [Fact]
-    public void Create_trims_the_name_and_unit_and_mints_distinct_ids()
+    public void Create_PaddedNameAndUnit_TrimsThemAndMintsDistinctIds()
     {
         var food = Food.Create("  Oats  ", " g ", 40m, GreekYoghurtNutrition);
 
@@ -35,7 +35,7 @@ public class FoodTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData("   ")]
-    public void Create_rejects_blank_name(string? name)
+    public void Create_BlankName_ThrowsFoodNameRequired(string? name)
     {
         AssertRuleViolation(DomainErrorCodes.FOOD_NAME_REQUIRED, () => Food.Create(name, "g", 100m, GreekYoghurtNutrition));
     }
@@ -44,7 +44,7 @@ public class FoodTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" \t ")]
-    public void Create_rejects_blank_serving_unit(string? unit)
+    public void Create_BlankServingUnit_ThrowsFoodServingUnitRequired(string? unit)
     {
         AssertRuleViolation(DomainErrorCodes.FOOD_SERVING_UNIT_REQUIRED, () => Food.Create("Oats", unit, 100m, GreekYoghurtNutrition));
     }
@@ -53,7 +53,7 @@ public class FoodTests
 
     [Theory]
     [MemberData(nameof(InvalidServingSizes))]
-    public void Create_rejects_non_positive_serving_size(decimal size)
+    public void Create_NonPositiveServingSize_ThrowsFoodServingSizeInvalid(decimal size)
     {
         AssertRuleViolation(DomainErrorCodes.FOOD_SERVING_SIZE_INVALID, () => Food.Create("Oats", "g", size, GreekYoghurtNutrition));
     }
@@ -63,6 +63,7 @@ public class FoodTests
         new MacroNutrients(0m, 1m, 1m, 1m),
         new MacroNutrients(-1m, 1m, 1m, 1m),
         new MacroNutrients(9000.01m, 1m, 1m, 1m),
+        new MacroNutrients(9001m, 1m, 1m, 1m),
         new MacroNutrients(100m, -0.1m, 1m, 1m),
         new MacroNutrients(100m, 1m, -0.1m, 1m),
         new MacroNutrients(100m, 1m, 1m, -0.1m),
@@ -70,13 +71,13 @@ public class FoodTests
 
     [Theory]
     [MemberData(nameof(InvalidNutrition))]
-    public void Create_rejects_invalid_nutrition(MacroNutrients nutrition)
+    public void Create_InvalidNutrition_ThrowsFoodNutritionInvalid(MacroNutrients nutrition)
     {
         AssertRuleViolation(DomainErrorCodes.FOOD_NUTRITION_INVALID, () => Food.Create("Oats", "g", 100m, nutrition));
     }
 
     [Fact]
-    public void Create_accepts_the_calorie_bound_exactly_and_zero_macros()
+    public void Create_CaloriesAtUpperBoundWithZeroMacros_IsAccepted()
     {
         Assert.Equal(9000m, Food.MaxCaloriesPerServing);
 
@@ -87,7 +88,17 @@ public class FoodTests
     }
 
     [Fact]
-    public void Create_reports_the_first_failing_rule_in_documented_order()
+    public void Create_CaloriesJustAboveZero_IsAccepted()
+    {
+        // Lower boundary of FOOD_NUTRITION_INVALID: calories must be > 0, so the smallest
+        // 2 dp value is accepted while 0 (see InvalidNutrition) is rejected.
+        var food = Food.Create("Sugar-free mint", "piece", 1m, new MacroNutrients(0.01m, 0m, 0m, 0m));
+
+        Assert.Equal(0.01m, food.NutritionPerServing.Calories);
+    }
+
+    [Fact]
+    public void Create_SeveralInvalidInputs_ReportsFirstRuleInDocumentedOrder()
     {
         // Every input is invalid: the name rule is checked first.
         AssertRuleViolation(DomainErrorCodes.FOOD_NAME_REQUIRED, () => Food.Create(" ", " ", 0m, default));
@@ -96,7 +107,7 @@ public class FoodTests
     }
 
     [Fact]
-    public void WithCorrectedDetails_keeps_the_id_and_leaves_the_original_unchanged()
+    public void WithCorrectedDetails_ValidValues_KeepsIdAndLeavesOriginalUnchanged()
     {
         var original = GreekYoghurt();
 
@@ -113,7 +124,7 @@ public class FoodTests
     }
 
     [Fact]
-    public void WithCorrectedDetails_runs_the_same_validation()
+    public void WithCorrectedDetails_InvalidValues_ThrowsSameCodesAsCreate()
     {
         var food = GreekYoghurt();
 

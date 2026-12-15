@@ -18,6 +18,11 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <!-- Runner settings: no fail-fast, parallel collections (Story 61, AC9 / NFR6). -->
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\NutriTrack.Domain\NutriTrack.Domain.csproj" />
   </ItemGroup>
@@ -31,6 +36,9 @@
     <EmbeddedResource Include="..\NutriTrack.Domain\**\*.cs" Exclude="..\NutriTrack.Domain\bin\**;..\NutriTrack.Domain\obj\**" LogicalName="DomainSource/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\Directory.Build.props" LogicalName="Repository/Directory.Build.props" />
     <EmbeddedResource Include="..\docs\domain-model.md" LogicalName="Docs/domain-model.md" />
+    <EmbeddedResource Include="..\docs\domain-test-map.md" LogicalName="Docs/domain-test-map.md" />
+    <EmbeddedResource Include="xunit.runner.json" LogicalName="TestProject/xunit.runner.json" />
+    <EmbeddedResource Include="**\*.cs" Exclude="bin\**;obj\**" LogicalName="TestSource/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>
