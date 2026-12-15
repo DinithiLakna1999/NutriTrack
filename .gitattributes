@@ -3,6 +3,9 @@
 ###############################################################################
 * text=auto
 
+# Shell scripts run under bash (Linux CI, WSL, Git Bash) and break with CRLF endings.
+*.sh text eol=lf
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

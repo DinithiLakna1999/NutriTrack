@@ -35,8 +35,12 @@
     <EmbeddedResource Include="..\NutriTrack.Domain\NutriTrack.Domain.csproj" LogicalName="DomainProject/NutriTrack.Domain.csproj" />
     <EmbeddedResource Include="..\NutriTrack.Domain\**\*.cs" Exclude="..\NutriTrack.Domain\bin\**;..\NutriTrack.Domain\obj\**" LogicalName="DomainSource/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\Directory.Build.props" LogicalName="Repository/Directory.Build.props" />
+    <EmbeddedResource Include="..\Directory.Build.targets" LogicalName="Repository/Directory.Build.targets" />
+    <EmbeddedResource Include="..\global.json" LogicalName="Repository/global.json" />
+    <EmbeddedResource Include="..\NutriTrack.slnx" LogicalName="Repository/NutriTrack.slnx" />
     <EmbeddedResource Include="..\docs\domain-model.md" LogicalName="Docs/domain-model.md" />
     <EmbeddedResource Include="..\docs\domain-test-map.md" LogicalName="Docs/domain-test-map.md" />
+    <EmbeddedResource Include="..\docs\architecture\modular-monolith-boundaries.md" LogicalName="Docs/architecture/modular-monolith-boundaries.md" />
     <EmbeddedResource Include="xunit.runner.json" LogicalName="TestProject/xunit.runner.json" />
     <EmbeddedResource Include="**\*.cs" Exclude="bin\**;obj\**" LogicalName="TestSource/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>

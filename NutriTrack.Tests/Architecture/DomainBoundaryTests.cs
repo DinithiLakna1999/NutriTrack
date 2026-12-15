@@ -19,6 +19,7 @@ public class DomainBoundaryTests
     [Theory]
     [InlineData(EmbeddedRepositoryFiles.DomainProject)]
     [InlineData(EmbeddedRepositoryFiles.DirectoryBuildProps)]
+    [InlineData(EmbeddedRepositoryFiles.DirectoryBuildTargets)]
     public void ProjectFiles_References_DeclareNoPackageProjectOrFramework(string logicalName)
     {
         var offending = ForbiddenItemsIn(EmbeddedRepositoryFiles.Read(logicalName));

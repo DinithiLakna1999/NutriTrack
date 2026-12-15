@@ -58,6 +58,7 @@ Every code is also thrown by its own trigger in
 | Add then remove equals the remaining entries | `DailyTotalsTests.Totals_AfterAddThenRemove_EqualRemainingEntries`, `DailyLogTests.RemoveEntry_SameIdTwice_RemovesOnceThenReturnsFalse` | AC5 | AC6 |
 | Decimal only: no `double`, `float` or `Half` member on any Domain type | `ImmutabilityTests.DomainTypes_Members_UseNoDoubleFloatOrHalf` | NFR3 | AC6 |
 | Domain is dependency-free (project files, compiled references, source namespaces) | `DomainBoundaryTests.ProjectFiles_References_DeclareNoPackageProjectOrFramework`, `DomainBoundaryTests.DomainAssembly_References_AreBaseClassLibraryOnly`, `DomainBoundaryTests.DomainSources_Namespaces_IncludeNoInfrastructure` | AC6 | NFR4 |
+| Domain references fail the build itself (Story 62 `Directory.Build.targets` guard; all boundary rules in [the boundaries note](architecture/modular-monolith-boundaries.md)) | `BoundaryGuardRuleTests.Guard_DomainReferencesApi_ReportsAc1Message`, `BoundaryGuardRuleTests.Guard_DomainReferencesAzureIdentity_ReportsPackageMessage`, `BoundaryGuardRuleTests.Guard_DomainWithThreeReferences_ReportsThreeDistinctErrors`, `BoundaryGuardBehaviourTests.Restore_DomainApiCycle_ReportsBoundaryErrorInsteadOfMsb4006` | - | - |
 | Totals reads allocate nothing; 1,000 entries aggregate in under 1 ms | `DailyLogPerformanceTests.Totals_RepeatedReads_AllocateNothing`, `DailyLogPerformanceTests.Totals_ThousandEntries_AggregateInUnderOneMillisecond` | NFR2 | (see deviation below) |
 | Codes are unique, UPPER_SNAKE, equal to their names, documented, one trigger each | `DomainErrorCodesTests.DomainErrorCodes_Catalogue_HasFourteenUniqueUpperSnakeCodesEqualToNames`, `DomainErrorCodesTests.DomainModelNote_EachCode_IsListed`, `DomainErrorCodesTests.Triggers_DeclaredCodes_MatchOneToOne` | NFR5 | AC7 |
 | Exception contract: code required and kept unchanged; one sealed type | `DomainRuleViolationExceptionTests.Constructor_ValidCode_ExposesCodeUnchanged`, `DomainRuleViolationExceptionTests.Constructor_NullOrWhitespaceCode_ThrowsArgumentException`, `DomainRuleViolationExceptionTests.Type_Declaration_IsSealed` | NFR5 | AC7 |
@@ -115,6 +116,16 @@ For each test:
 - [ ] It checks one rule, and its name says which one (`Method_Scenario_ExpectedBehaviour`).
 - [ ] It uses `TestData` builders, so the setup reads as intent.
 - [ ] Decimal expectations are exact (`Assert.Equal` on `decimal`, no tolerance).
+
+The Story 62 boundary-guard tests (`BoundaryGuardRuleTests`, `BoundaryGuardBehaviourTests` and the
+helper `BoundaryGuardFixture` in `NutriTrack.Tests/Architecture/`) were written by the AI pipeline
+under the same Feature 51 owner waiver. They test MSBuild, not domain rules, so the checklist above
+does not fit them. Check instead:
+
+- [ ] Each failure test asserts the exact message list, not just "some error" (break a message in
+  `Directory.Build.targets` and see red).
+- [ ] Each allowed case has a failing control in the same test, so a guard that never runs fails.
+- [ ] Removing either `BeforeTargets` hook in `Directory.Build.targets` makes a test fail.
 
 ## Keeping it in sync
 

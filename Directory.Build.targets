@@ -1,0 +1,119 @@
+<Project>
+
+  <!--
+    Modular-monolith reference boundaries (Story 62).
+
+    MSBuild imports this file into every project below the repository root, after the project
+    file itself, so by the time the target below runs every ProjectReference and PackageReference
+    item (including ones added by imports) is known.
+
+    Rules, checked per project by name ($(MSBuildProjectName)):
+      - NutriTrack.Domain                 no ProjectReference and no PackageReference.
+      - NutriTrack.Infrastructure.*       may reference the NutriTrack.Domain project only
+                                          (packages are allowed). Recognised by the name prefix,
+                                          so a new infrastructure library is covered without
+                                          editing this file.
+      - NutriTrack.Api / .Worker / .Cli   must not reference each other.
+      - NutriTrack.Tests                  exempt (exact name), it references everything it tests.
+      - Any other project                 not checked.
+
+    Why two hook points: a reference that creates a cycle (for example Domain -> Api, because the
+    Api already references the Domain) is rejected by NuGet restore with MSB4006 in
+    _GenerateRestoreProjectPathWalk, before PrepareForBuild ever runs. Running the check before
+    both targets means restore, build and test all report the boundary error instead.
+
+    The target only evaluates properties and items and calls the Error task: no file access, no
+    Exec, no inline task. Escape hatch for tooling: -p:_NutriTrackBoundaryCheckEnabled=false.
+
+    Design note: docs/architecture/modular-monolith-boundaries.md
+  -->
+
+  <!-- Switch and inputs. The switch defaults to on unless it is set on the command line. -->
+  <PropertyGroup>
+    <_NutriTrackBoundaryCheckEnabled Condition="'$(_NutriTrackBoundaryCheckEnabled)' == ''">true</_NutriTrackBoundaryCheckEnabled>
+    <_NutriTrackThisProject>$(MSBuildProjectName)</_NutriTrackThisProject>
+    <_NutriTrackInfrastructurePrefix>NutriTrack.Infrastructure.</_NutriTrackInfrastructurePrefix>
+  </PropertyGroup>
+
+  <!-- The rules as data. Inspect them with: dotnet msbuild <project> -getItem:_NutriTrackEntryPoints -->
+  <ItemGroup>
+    <_NutriTrackNoReferences Include="NutriTrack.Domain" />
+    <_NutriTrackEntryPoints Include="NutriTrack.Api;NutriTrack.Worker;NutriTrack.Cli" />
+    <_NutriTrackExempt Include="NutriTrack.Tests" />
+  </ItemGroup>
+
+  <Target Name="_NutriTrackValidateBoundaries"
+          BeforeTargets="_GenerateRestoreProjectPathWalk;PrepareForBuild"
+          Condition="'$(_NutriTrackBoundaryCheckEnabled)' == 'true'">
+
+    <!--
+      1. Classify this project. Items cannot be read by evaluation-time properties, so this
+         happens inside the target. The exemption wins over every other rule.
+    -->
+    <PropertyGroup>
+      <_NutriTrackIsExempt>@(_NutriTrackExempt->AnyHaveMetadataValue('Identity', '$(_NutriTrackThisProject)'))</_NutriTrackIsExempt>
+      <_NutriTrackIsNoReferences>@(_NutriTrackNoReferences->AnyHaveMetadataValue('Identity', '$(_NutriTrackThisProject)'))</_NutriTrackIsNoReferences>
+      <_NutriTrackIsInfrastructure>$(_NutriTrackThisProject.StartsWith('$(_NutriTrackInfrastructurePrefix)', StringComparison.OrdinalIgnoreCase))</_NutriTrackIsInfrastructure>
+      <_NutriTrackIsEntryPoint>@(_NutriTrackEntryPoints->AnyHaveMetadataValue('Identity', '$(_NutriTrackThisProject)'))</_NutriTrackIsEntryPoint>
+      <_NutriTrackIsNoReferences Condition="'$(_NutriTrackIsExempt)' == 'true'">false</_NutriTrackIsNoReferences>
+      <_NutriTrackIsInfrastructure Condition="'$(_NutriTrackIsExempt)' == 'true'">false</_NutriTrackIsInfrastructure>
+      <_NutriTrackIsEntryPoint Condition="'$(_NutriTrackIsExempt)' == 'true'">false</_NutriTrackIsEntryPoint>
+    </PropertyGroup>
+
+    <!--
+      2. Normalise references to the file name without extension, so absolute, relative,
+         backslash and forward-slash paths all compare the same way. Packages the SDK adds by
+         itself (IsImplicitlyDefined) are not the developer's choice and are ignored.
+    -->
+    <ItemGroup>
+      <_NutriTrackReferencedProject Include="@(ProjectReference->'%(Filename)')" />
+      <_NutriTrackReferencedPackage Include="@(PackageReference)" Condition="'%(PackageReference.IsImplicitlyDefined)' != 'true'" />
+    </ItemGroup>
+
+    <!-- 3a. Domain: every project and every package reference is a violation. -->
+    <ItemGroup Condition="'$(_NutriTrackIsNoReferences)' == 'true'">
+      <_NutriTrackBoundaryViolation Include="@(_NutriTrackReferencedProject->'NutriTrack boundary violation: $(_NutriTrackThisProject) must not reference project %27%(Identity)%27. Remove the ProjectReference.')" />
+      <_NutriTrackBoundaryViolation Include="@(_NutriTrackReferencedPackage->'NutriTrack boundary violation: $(_NutriTrackThisProject) must not reference package %27%(Identity)%27. Remove the PackageReference.')" />
+    </ItemGroup>
+
+    <!-- 3b. Infrastructure: any project other than the Domain is a violation. -->
+    <ItemGroup Condition="'$(_NutriTrackIsInfrastructure)' == 'true'">
+      <_NutriTrackInfrastructureForbidden Include="@(_NutriTrackReferencedProject)" />
+      <_NutriTrackInfrastructureForbidden Remove="@(_NutriTrackNoReferences)" />
+      <_NutriTrackBoundaryViolation Include="@(_NutriTrackInfrastructureForbidden->'NutriTrack boundary violation: $(_NutriTrackThisProject) must not reference project %27%(Identity)%27. Infrastructure libraries may reference NutriTrack.Domain only.')" />
+    </ItemGroup>
+
+    <!--
+      3c. Entry points: any reference to another entry point is a violation. The intersection is
+          built by subtracting twice: references that are not entry points, then the references
+          minus those.
+    -->
+    <ItemGroup Condition="'$(_NutriTrackIsEntryPoint)' == 'true'">
+      <_NutriTrackNotEntryPoint Include="@(_NutriTrackReferencedProject)" />
+      <_NutriTrackNotEntryPoint Remove="@(_NutriTrackEntryPoints)" />
+      <_NutriTrackEntryPointForbidden Include="@(_NutriTrackReferencedProject)" />
+      <_NutriTrackEntryPointForbidden Remove="@(_NutriTrackNotEntryPoint)" />
+      <_NutriTrackBoundaryViolation Include="@(_NutriTrackEntryPointForbidden->'NutriTrack boundary violation: $(_NutriTrackThisProject) must not reference project %27%(Identity)%27. Entry points (NutriTrack.Api, NutriTrack.Worker, NutriTrack.Cli) must not reference each other.')" />
+    </ItemGroup>
+
+    <!--
+      4. Report exactly one error per violation and stop the build.
+         ErrorAndContinue keeps going so every violation is listed in one run, but on its own it
+         would also let restore and compilation carry on. So every violation except the last one
+         uses ErrorAndContinue, and the last one is a plain Error, which stops the build here.
+         File points the error at the offending project file, not at this file.
+    -->
+    <PropertyGroup>
+      <_NutriTrackLastViolation />
+      <_NutriTrackLastViolation>%(_NutriTrackBoundaryViolation.Identity)</_NutriTrackLastViolation>
+    </PropertyGroup>
+    <Error Condition="'%(_NutriTrackBoundaryViolation.Identity)' != '' and '%(_NutriTrackBoundaryViolation.Identity)' != '$(_NutriTrackLastViolation)'"
+           ContinueOnError="ErrorAndContinue"
+           File="$(MSBuildProjectFullPath)"
+           Text="%(_NutriTrackBoundaryViolation.Identity)" />
+    <Error Condition="'$(_NutriTrackLastViolation)' != ''"
+           File="$(MSBuildProjectFullPath)"
+           Text="$(_NutriTrackLastViolation)" />
+  </Target>
+
+</Project>
