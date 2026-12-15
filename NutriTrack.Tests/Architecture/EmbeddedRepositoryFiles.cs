@@ -17,6 +17,10 @@ internal static class EmbeddedRepositoryFiles
     public const string DomainTestMap = "Docs/domain-test-map.md";
     public const string BoundariesNote = "Docs/architecture/modular-monolith-boundaries.md";
     public const string RunnerConfig = "TestProject/xunit.runner.json";
+    public const string CiWorkflow = "Repository/.github/workflows/ci.yml";
+    public const string WebProxyConfig = "Web/proxy.conf.json";
+    public const string ApiLaunchSettings = "ApiProject/Properties/launchSettings.json";
+    public const string ApiProgram = "ApiProject/Program.cs";
     private const string DomainSourcePrefix = "DomainSource/";
     private const string TestSourcePrefix = "TestSource/";
 

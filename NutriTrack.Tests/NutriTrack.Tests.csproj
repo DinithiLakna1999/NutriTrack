@@ -46,6 +46,10 @@
     <EmbeddedResource Include="..\docs\domain-test-map.md" LogicalName="Docs/domain-test-map.md" />
     <EmbeddedResource Include="..\docs\architecture\modular-monolith-boundaries.md" LogicalName="Docs/architecture/modular-monolith-boundaries.md" />
     <EmbeddedResource Include="xunit.runner.json" LogicalName="TestProject/xunit.runner.json" />
+    <EmbeddedResource Include="..\.github\workflows\ci.yml" LogicalName="Repository/.github/workflows/ci.yml" />
+    <EmbeddedResource Include="..\NutriTrack.Web\proxy.conf.json" LogicalName="Web/proxy.conf.json" />
+    <EmbeddedResource Include="..\NutriTrack.Api\Properties\launchSettings.json" LogicalName="ApiProject/Properties/launchSettings.json" />
+    <EmbeddedResource Include="..\NutriTrack.Api\Program.cs" LogicalName="ApiProject/Program.cs" />
     <EmbeddedResource Include="**\*.cs" Exclude="bin\**;obj\**" LogicalName="TestSource/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
