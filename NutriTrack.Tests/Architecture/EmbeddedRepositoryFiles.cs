@@ -10,8 +10,12 @@ internal static class EmbeddedRepositoryFiles
 {
     public const string DomainProject = "DomainProject/NutriTrack.Domain.csproj";
     public const string DirectoryBuildProps = "Repository/Directory.Build.props";
+    public const string DirectoryBuildTargets = "Repository/Directory.Build.targets";
+    public const string GlobalJson = "Repository/global.json";
+    public const string Solution = "Repository/NutriTrack.slnx";
     public const string DomainModelNote = "Docs/domain-model.md";
     public const string DomainTestMap = "Docs/domain-test-map.md";
+    public const string BoundariesNote = "Docs/architecture/modular-monolith-boundaries.md";
     public const string RunnerConfig = "TestProject/xunit.runner.json";
     private const string DomainSourcePrefix = "DomainSource/";
     private const string TestSourcePrefix = "TestSource/";
