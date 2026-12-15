@@ -103,12 +103,15 @@ public class BoundaryGuardRuleTests
     public void Guard_Violation_IsReportedAgainstTheOffendingProjectFile()
     {
         using var fixture = new BoundaryGuardFixture();
-        var projectPath = fixture.AddProject(Domain, ProjectRef(Api));
+        fixture.AddProject(Domain, ProjectRef(Api));
+        var expectedSuffix = Path.Combine(Domain, Domain + ".csproj");
 
         var run = fixture.Build(Domain);
 
+        // Compared by suffix: the temp root can be reported through a symlink (for example /private/var on macOS).
         Assert.Equal([DomainProjectViolation(Api)], run.Violations);
-        Assert.Equal([projectPath], run.ErrorFiles);
+        Assert.Single(run.ErrorFiles);
+        Assert.EndsWith(expectedSuffix, run.ErrorFiles[0], StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("Directory.Build.targets", run.Output, StringComparison.Ordinal);
     }
 
