@@ -13,7 +13,7 @@ A calorie counter. A user logs meals by typing ("two eggs and toast") or uploadi
 | Part | State |
 |---|---|
 | `NutriTrack.Cli` | 45-line console loop: meal name + calories, prints a total |
-| `NutriTrack.Domain` | empty class library (no types yet) |
+| `NutriTrack.Domain` | `Food`, `MealEntry`, `DailyLog` and their rules, no dependencies (see `docs/domain-model.md`) |
 | Container | two-stage Dockerfile; image builds and runs locally; ACR push practised in a lab |
 | Everything else in section 4 | not started |
 
@@ -68,7 +68,9 @@ NutriTrack.Api ──┬──► Infrastructure.Postgres ──────┤
 NutriTrack.Worker ──► Infrastructure.Messaging ─────┘
 ```
 
-The solution already contains these projects as empty scaffolds (set up on 2026-11-26): `Domain`, `Cli`, `Api`, `Tests`, `Worker`, and the four `Infrastructure.*` libraries. Nothing in them is implemented yet except the Cli loop. The Angular UI is scaffolded as `NutriTrack.Web` (2026-11-27, starter app with a dev proxy from `/api` to the Api); its design (screens) is still to do. The Azure Functions project is not scaffolded (it needs the Functions Core Tools).
+These boundaries are enforced at build time by the root `Directory.Build.targets`: a forbidden project or package reference fails restore and build with an error naming both sides. Rules, rationale and how to extend them: [architecture/modular-monolith-boundaries.md](architecture/modular-monolith-boundaries.md).
+
+The solution already contains these projects as empty scaffolds (set up on 2026-11-26): `Domain`, `Cli`, `Api`, `Tests`, `Worker`, and the four `Infrastructure.*` libraries. Nothing in them is implemented yet except the Cli loop and the Domain types (`docs/domain-model.md`). The Angular UI is scaffolded as `NutriTrack.Web` (2026-11-27, starter app with a dev proxy that forwards `/v1` unchanged to the Api at `http://localhost:5156`); its design (screens) is still to do. The Azure Functions project is not scaffolded (it needs the Functions Core Tools).
 
 - **Domain:** `Food`, `MealEntry`, `DailyLog` and their rules. No UI, no database types, no Azure SDK.
 - **Infrastructure.\*:** one library per store, each implementing interfaces the Domain defines: `Postgres` (EF Core, food catalog, pgvector), `Cosmos` (meal logs, chat history), `Redis` (cache), `Messaging` (Service Bus).

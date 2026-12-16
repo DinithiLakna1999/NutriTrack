@@ -27,15 +27,15 @@ Target product (planned, not built):
 | Part | State |
 |---|---|
 | Console prototype (`NutriTrack.Cli`) | Works: reads meal names and calories in a loop and prints the daily total. It still uses `int.Parse`, so bad input crashes it. |
-| Domain (`NutriTrack.Domain`) | Empty. `Food`, `MealEntry` and `DailyLog` are not written yet. |
+| Domain (`NutriTrack.Domain`) | `Food`, `MealEntry` (nutrition snapshot) and `DailyLog` (derived totals, rounded once at 2 dp) with their rules and error codes. No dependencies, no persistence yet. See [docs/domain-model.md](docs/domain-model.md). |
 | API (`NutriTrack.Api`) | Empty ASP.NET Core template. |
 | Worker (`NutriTrack.Worker`) | Empty .NET worker template. |
 | Infrastructure libraries (`Postgres`, `Cosmos`, `Redis`, `Messaging`) | Empty class libraries with the right references. |
-| Tests (`NutriTrack.Tests`) | One template test. |
+| Tests (`NutriTrack.Tests`) | xUnit tests for every domain rule, error code and the rounding rule, plus guards that keep the Domain dependency-free and immutable. Every run reports all failures (no fail-fast). Rule-to-test map: [docs/domain-test-map.md](docs/domain-test-map.md). |
 | Angular UI (`NutriTrack.Web`) | Angular 22 starter app with a dev proxy to the API. No screens designed yet. |
 | Container | Two-stage Dockerfile for the CLI; the image builds and runs. |
 | Local services | `docker-compose.yml` for PostgreSQL (with pgvector), Redis and Azurite. |
-| CI | GitHub Actions: build and test for .NET and for the Angular app. |
+| CI | GitHub Actions: build and test for .NET and for the Angular app. The .NET job uploads test results and reports Domain coverage in the job summary (no threshold). |
 | Azure | Not deployed. Container registry and image tagging were practised in a lab, not for NutriTrack itself. |
 | AI, search, caching, messaging | Not started. |
 
@@ -54,6 +54,12 @@ Key Vault + App Configuration for secrets and settings; OpenTelemetry + Applicat
 Code structure: `Domain` has no dependencies and no I/O. `Api`, `Cli`, `Worker` and `Tests` depend on `Domain`. One `Infrastructure.*` library per data store implements interfaces the Domain defines. Infrastructure libraries never reference each other or the API.
 
 Full detail, component table, build order and decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+Domain model (snapshot, one log per user and date, rounding rule, error codes): [docs/domain-model.md](docs/domain-model.md).
+
+Rule → test map (which test enforces each domain rule and error code): [docs/domain-test-map.md](docs/domain-test-map.md).
+
+Project reference boundaries (allowed graph, enforced at build time by `Directory.Build.targets`): [docs/architecture/modular-monolith-boundaries.md](docs/architecture/modular-monolith-boundaries.md).
 
 ### Rules for a service in a larger platform
 
@@ -83,7 +89,7 @@ NutriTrack stays one clean service. Microservice boundaries belong between Life 
 
 | Path | What it is |
 |---|---|
-| `NutriTrack.Domain` | Core types and rules (empty so far) |
+| `NutriTrack.Domain` | Core types and rules: `Food`, `MealEntry`, `DailyLog` |
 | `NutriTrack.Cli` | Console prototype |
 | `NutriTrack.Api` | HTTP API |
 | `NutriTrack.Worker` | Background worker (queue consumer) |

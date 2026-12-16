@@ -9,6 +9,8 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <!-- Hosts NutriTrack.Api in memory for the /v1 contract tests (Story 63). -->
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
@@ -18,8 +20,37 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <!-- Runner settings: no fail-fast, parallel collections (Story 61, AC9 / NFR6). -->
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\NutriTrack.Domain\NutriTrack.Domain.csproj" />
+    <!-- NutriTrack.Tests is exempt from the module boundary rules (ADR-P7). -->
+    <ProjectReference Include="..\NutriTrack.Api\NutriTrack.Api.csproj" />
+  </ItemGroup>
+
+  <!--
+    Architecture guards read these files from the test assembly, not from disk, so the tests stay
+    hermetic and independent of the working directory.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\NutriTrack.Domain\NutriTrack.Domain.csproj" LogicalName="DomainProject/NutriTrack.Domain.csproj" />
+    <EmbeddedResource Include="..\NutriTrack.Domain\**\*.cs" Exclude="..\NutriTrack.Domain\bin\**;..\NutriTrack.Domain\obj\**" LogicalName="DomainSource/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\Directory.Build.props" LogicalName="Repository/Directory.Build.props" />
+    <EmbeddedResource Include="..\Directory.Build.targets" LogicalName="Repository/Directory.Build.targets" />
+    <EmbeddedResource Include="..\global.json" LogicalName="Repository/global.json" />
+    <EmbeddedResource Include="..\NutriTrack.slnx" LogicalName="Repository/NutriTrack.slnx" />
+    <EmbeddedResource Include="..\docs\domain-model.md" LogicalName="Docs/domain-model.md" />
+    <EmbeddedResource Include="..\docs\domain-test-map.md" LogicalName="Docs/domain-test-map.md" />
+    <EmbeddedResource Include="..\docs\architecture\modular-monolith-boundaries.md" LogicalName="Docs/architecture/modular-monolith-boundaries.md" />
+    <EmbeddedResource Include="xunit.runner.json" LogicalName="TestProject/xunit.runner.json" />
+    <EmbeddedResource Include="..\.github\workflows\ci.yml" LogicalName="Repository/.github/workflows/ci.yml" />
+    <EmbeddedResource Include="..\NutriTrack.Web\proxy.conf.json" LogicalName="Web/proxy.conf.json" />
+    <EmbeddedResource Include="..\NutriTrack.Api\Properties\launchSettings.json" LogicalName="ApiProject/Properties/launchSettings.json" />
+    <EmbeddedResource Include="..\NutriTrack.Api\Program.cs" LogicalName="ApiProject/Program.cs" />
+    <EmbeddedResource Include="**\*.cs" Exclude="bin\**;obj\**" LogicalName="TestSource/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

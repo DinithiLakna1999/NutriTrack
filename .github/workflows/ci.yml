@@ -9,6 +9,11 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    # There is no matrix today. fail-fast: false is set now so that a future matrix never cancels
+    # sibling legs when one fails: every leg reports its own failures (Story 63, NFR3 and NFR5).
+    # Adding a matrix would rename this required check, so do that deliberately.
+    strategy:
+      fail-fast: false
     steps:
       - uses: actions/checkout@v4
 
@@ -23,8 +28,65 @@ jobs:
       - name: Build
         run: dotnet build NutriTrack.slnx --no-restore --configuration Release
 
+      # No --filter and no fail-fast: xunit.runner.json sets stopOnFail false, so the whole solution's
+      # suite runs to completion, then this step gives one verdict (Story 63, AC4).
+      # - shell: bash runs the script with -eo pipefail; the set line repeats pipefail so it survives a
+      #   shell change. -e never fires on a command to the left of ||, so the exit code of dotnet test
+      #   is captured in $status, and pipefail stops a future "| tee" from replacing it with tee's own
+      #   success.
+      # - The console logger at normal verbosity prints each failing test's name and assertion.
+      # - Never add continue-on-error or "|| true" here: either would turn a red suite green.
       - name: Test
-        run: dotnet test NutriTrack.slnx --no-build --configuration Release
+        shell: bash
+        run: |
+          set -uo pipefail
+          status=0
+          dotnet test NutriTrack.slnx --no-build --configuration Release \
+            --logger "trx;LogFileName=test-results.trx" \
+            --logger "console;verbosity=normal" \
+            --results-directory TestResults \
+            --collect:"XPlat Code Coverage" || status=$?
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=Tests failed::dotnet test exited with $status; failing tests are listed above and in the test-results artifact"
+          fi
+          exit "$status"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/**
+          if-no-files-found: warn
+
+      # Reports NutriTrack.Domain coverage to the job summary. Report only: no threshold, and a
+      # missing report writes a note instead of failing the job.
+      - name: Coverage summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, os
+          import xml.etree.ElementTree as ET
+
+          lines = ["### NutriTrack.Domain coverage", ""]
+          # The TRX logger also copies the report into an In/ folder; read one copy only.
+          reports = sorted(glob.glob("TestResults/**/coverage.cobertura.xml", recursive=True), key=lambda r: "/In/" in r)
+          domain = next((p for r in reports for p in ET.parse(r).getroot().iter("package") if p.get("name") == "NutriTrack.Domain"), None)
+          if domain is not None:
+              line = float(domain.get("line-rate", "0")) * 100
+              branch = float(domain.get("branch-rate", "0")) * 100
+              lines += ["| Package | Line coverage | Branch coverage |", "|---|---|---|",
+                        f"| NutriTrack.Domain | {line:.1f}% | {branch:.1f}% |",
+                        "", "Reported only; no coverage threshold is enforced."]
+          else:
+              lines.append("No coverage report for NutriTrack.Domain was found (did the Test step run?).")
+          text = "\n".join(lines) + "\n"
+          print(text)
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary, "a", encoding="utf-8") as f:
+                  f.write(text)
+          PY
 
   build-web:
     runs-on: ubuntu-latest

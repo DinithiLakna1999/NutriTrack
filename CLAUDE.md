@@ -38,7 +38,7 @@ A calorie counter built as the capstone for a 12-week .NET + AI-200 study plan. 
 - `NutriTrack.Tests` - xUnit tests. References `NutriTrack.Domain`; will also reference the Api when there is something to test.
 - `NutriTrack.Infrastructure.Postgres`, `.Cosmos`, `.Redis`, `.Messaging` - one class library per store (empty scaffolds). Each references `NutriTrack.Domain`; the Api references all four.
 - `NutriTrack.Worker` - background worker (Insights worker). References `NutriTrack.Domain` and `NutriTrack.Infrastructure.Messaging`.
-- `NutriTrack.Web` - Angular 22 UI (TypeScript, SCSS, routing, no SSR). Talks to the Api over HTTP only; the dev server proxies `/api` to `http://localhost:5156` (`proxy.conf.json`). Starter app only; the design (screens) is still to do.
+- `NutriTrack.Web` - Angular 22 UI (TypeScript, SCSS, routing, no SSR). Talks to the Api over HTTP only; the dev server proxies `/v1` unchanged to `http://localhost:5156` (`proxy.conf.json`). Starter app only; the design (screens) is still to do.
 - Not scaffolded yet: the Azure Functions project (needs the Functions Core Tools). See `docs/ARCHITECTURE.md`.
 - Dependency rule: `Domain` references nothing. Everything else references `Domain`; Infrastructure libraries never reference each other or the Api. No project references another service's code.
 - Solution-wide settings live in `Directory.Build.props`; the SDK is pinned in `global.json`.
