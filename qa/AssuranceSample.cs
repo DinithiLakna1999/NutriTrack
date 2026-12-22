@@ -18,3 +18,4 @@ public class AssuranceSample
         return total / values.Length;
     }
 }
+// QA: second commit to make the assurance run stale.
