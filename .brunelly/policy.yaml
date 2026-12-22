@@ -1,3 +1,16 @@
+bootstrap:
+  weakeningChanges: Allow
+  neverAutoPromote: false
 policies:
   - key: qa-policy-source-test
-   name: [broken
+    name: QA policy source test
+    scopeType: Pattern
+    scopeKind: Branch
+    pattern: "qa/*"
+    rules:
+      - type: MinimumHumanReviewers
+        ruleKey: default
+        enforcement: Blocking
+        downstreamOverrideMode: Pinned
+        parameters:
+          minimumHumanReviewers: "1"
