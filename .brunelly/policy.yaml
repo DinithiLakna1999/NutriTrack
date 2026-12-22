@@ -1,9 +1,11 @@
+# QA retest POL-059
 bootstrap:
   weakeningChanges: Allow
   neverAutoPromote: false
 policies:
   - key: qa-policy-source-test
     name: QA policy source test
+    priority: 1
     scopeType: Pattern
     scopeKind: Branch
     pattern: "qa/*"
