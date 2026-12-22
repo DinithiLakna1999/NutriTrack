@@ -8,5 +8,6 @@ policies:
       - type: MinimumHumanReviewers
         ruleKey: default
         enforcement: Blocking
+        downstreamOverrideMode: Pinned
         parameters:
           minimumHumanReviewers: "1"
