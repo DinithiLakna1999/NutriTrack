@@ -19,3 +19,4 @@ public class AssuranceSample
     }
 }
 // QA: second commit to make the assurance run stale.
+// QA: push to check the run-on-push trigger.
