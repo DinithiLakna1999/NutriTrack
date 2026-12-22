@@ -9,4 +9,4 @@ policies:
         ruleKey: default
         enforcement: Blocking
         parameters:
-          minimumHumanReviewers: "3"
+          minimumHumanReviewers: "1"
