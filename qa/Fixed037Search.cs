@@ -10,3 +10,4 @@ public static class Fixed037Search
         return command;
     }
 }
+// QA 010: second commit to test approval invalidation.
