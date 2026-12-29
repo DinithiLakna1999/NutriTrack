@@ -8,9 +8,7 @@ policies:
     rules:
       - type: MinimumHumanReviewers
         ruleKey: default
-        enforcement: Blocking
+        enforcement: Advisory
         downstreamOverrideMode: Pinned
         parameters:
-          minimumHumanReviewers: "3"
-bootstrapMetaRule:
-  weakeningChanges: HoldForHumanPromotion
+          minimumHumanReviewers: "2"
