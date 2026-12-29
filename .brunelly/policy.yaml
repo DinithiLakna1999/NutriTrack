@@ -1,3 +1,4 @@
+# QA: re-read after policy source was switched on
 policies:
   - key: qa-policy-source-test
     name: QA policy source test
