@@ -1,4 +1,4 @@
-# QA: re-read after policy source was switched on
+# QA: re-read after upgrade to Enterprise
 policies:
   - key: qa-policy-source-test
     name: QA policy source test
