@@ -14,3 +14,5 @@ policies:
           minimumHumanReviewers: "3"
 
 # QA 5885: harmless change
+bootstrapMetaRule:
+  weakeningChanges: HoldForHumanPromotion
