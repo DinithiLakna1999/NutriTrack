@@ -11,4 +11,4 @@ policies:
         enforcement: Blocking
         downstreamOverrideMode: Pinned
         parameters:
-          minimumHumanReviewers: "2"
+          minimumHumanReviewers: "3"
