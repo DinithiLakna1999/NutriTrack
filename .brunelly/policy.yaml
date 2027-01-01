@@ -12,3 +12,6 @@ policies:
         downstreamOverrideMode: Pinned
         parameters:
           minimumHumanReviewers: "2"
+
+bootstrapMetaRule:
+  onWeakening: Hold
