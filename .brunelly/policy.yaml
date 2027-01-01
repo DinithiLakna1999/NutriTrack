@@ -1,4 +1,4 @@
-# QA: Pro plan refusal check (bug 5967)
+# QA: Pro plan refusal check (bug 5967) - rechecked on Enterprise
 policies:
   - key: qa-policy-source-test
     name: QA policy source test
