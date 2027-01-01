@@ -1,4 +1,4 @@
-# QA: auto promotion check (3 reviewers)
+# QA: Pro plan refusal check (bug 5967)
 policies:
   - key: qa-policy-source-test
     name: QA policy source test
