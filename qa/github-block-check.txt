@@ -1,0 +1,1 @@
+Test change to check that GitHub blocks an unapproved merge.
