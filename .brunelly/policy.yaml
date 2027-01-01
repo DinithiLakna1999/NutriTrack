@@ -1,4 +1,4 @@
-# QA: re-read after upgrade to Enterprise
+# QA: auto promotion check (3 reviewers)
 policies:
   - key: qa-policy-source-test
     name: QA policy source test
